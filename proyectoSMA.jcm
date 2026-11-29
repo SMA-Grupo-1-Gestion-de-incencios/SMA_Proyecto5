@@ -14,18 +14,26 @@
 
 mas proyectoSMA {
 
-  agent bob: sample_agent.asl {
+  agent bob: supervisor.asl {
     focus: w.c1 
   }
-  agent alice: sample_agent.asl {
+  agent alice: coorEmergencias.asl {
     focus: w.c1 
   }
-  agent carol: sample_agent.asl {
+  agent carol: coorEvacuacion.asl {
+    focus: w.c1 
+  }
+
+  agent david: coorExtincion.asl {
+    focus: w.c1 
+  }
+
+  agent david_sub: subastador.asl {
     focus: w.c1 
   }
 
   workspace w {
-    artifact c1: example.Counter(3) 
+    artifact c1: example.Counter(3)
   }
 
   
@@ -40,6 +48,11 @@ mas proyectoSMA {
       // Grupo de evacuación
       group g3 : evacuar {
         players: alice coorEmergencias, carol coorEvacuacion
+      }
+
+      // Grupo de extinción
+      group g4 : extinguir {
+        players: alice coorEmergencias, david coorExtincion, david_sub subastador
       }
     }
   }
