@@ -197,13 +197,12 @@
     <norm id="norm2" type="obligation" role="coorEmergencias" mission="planear_contencion"/>
 
     <norm id="norm3" type="obligation" role="coorEmergencias" mission="mComunicar"/>
-    <norm id="norm4" type="obligation" role="coorEvacuacion" mission="mComunicar"/>
-    <norm id="norm5" type="obligation" role="coorEvacuacion" mission="mPerimetrar"/>
-    <norm id="norm6" type="obligation" role="coorEvacuacion" mission="mEvacuar"/>
+    <norm id="norm4" type="permission" role="coorEvacuacion" mission="mPerimetrar"/>
+    <norm id="norm5" type="permission" role="coorEvacuacion" mission="mEvacuar"/>
 
-    <norm id="norm7" type="obligation" role="coorEmergencias" mission="mAdjudicar"/>
-    <norm id="norm8" type="obligation" role="subastador" mission="mPriorizar"/>
-    <norm id="norm9" type="obligation" role="coorExtincion" mission="mExtinguir"/>
+    <norm id="norm6" type="obligation" role="coorEmergencias" mission="mAdjudicar"/>
+    <norm id="norm7" type="obligation" role="subastador" mission="mPriorizar"/>
+    <norm id="norm8" type="obligation" role="coorExtincion" mission="mExtinguir"/>
 
 </normative-specification>
 
