@@ -12,6 +12,367 @@
     <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
     <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
     <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="#Casilla"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CoordinadorEmergencias"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CoordinadorEvacuacion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CoordinadorExtincion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Lluvia"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Mapa"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Meteorologia"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Rol"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Subastador"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Supervisor"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Temperatura"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Viento"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#estaCompuestoPor"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#estaEn"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#informaA"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#investiga"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#grados"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#kmH"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#litrosPorMetroCuadrado"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#nAgente"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#tamañoMapa"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#tipoCasilla"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#JJAP"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#MapaProvincia"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Pluviometro"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#RDVM"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Rural1"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Rural2"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Termometro"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Urbano1"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Urbano2"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Veleta"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#CoordinadorEmergencias"/>
+        <Class IRI="#Rol"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CoordinadorEvacuacion"/>
+        <Class IRI="#Rol"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CoordinadorExtincion"/>
+        <Class IRI="#Rol"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lluvia"/>
+        <Class IRI="#Meteorologia"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Mapa"/>
+        <ObjectExactCardinality cardinality="100">
+            <ObjectProperty IRI="#estaCompuestoPor"/>
+            <Class IRI="#Casilla"/>
+        </ObjectExactCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Subastador"/>
+        <Class IRI="#CoordinadorExtincion"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Supervisor"/>
+        <Class IRI="#Rol"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Temperatura"/>
+        <Class IRI="#Meteorologia"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Viento"/>
+        <Class IRI="#Meteorologia"/>
+    </SubClassOf>
+    <ClassAssertion>
+        <Class IRI="#Supervisor"/>
+        <NamedIndividual IRI="#JJAP"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Mapa"/>
+        <NamedIndividual IRI="#MapaProvincia"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Lluvia"/>
+        <NamedIndividual IRI="#Pluviometro"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Casilla"/>
+        <NamedIndividual IRI="#Rural1"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Casilla"/>
+        <NamedIndividual IRI="#Rural2"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Temperatura"/>
+        <NamedIndividual IRI="#Termometro"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Casilla"/>
+        <NamedIndividual IRI="#Urbano1"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Casilla"/>
+        <NamedIndividual IRI="#Urbano2"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Viento"/>
+        <NamedIndividual IRI="#Veleta"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#informaA"/>
+        <NamedIndividual IRI="#JJAP"/>
+        <NamedIndividual IRI="#RDVM"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#investiga"/>
+        <NamedIndividual IRI="#JJAP"/>
+        <NamedIndividual IRI="#Pluviometro"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#investiga"/>
+        <NamedIndividual IRI="#JJAP"/>
+        <NamedIndividual IRI="#Termometro"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#investiga"/>
+        <NamedIndividual IRI="#JJAP"/>
+        <NamedIndividual IRI="#Veleta"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaCompuestoPor"/>
+        <NamedIndividual IRI="#MapaProvincia"/>
+        <NamedIndividual IRI="#Rural1"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaCompuestoPor"/>
+        <NamedIndividual IRI="#MapaProvincia"/>
+        <NamedIndividual IRI="#Rural2"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaCompuestoPor"/>
+        <NamedIndividual IRI="#MapaProvincia"/>
+        <NamedIndividual IRI="#Urbano1"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaCompuestoPor"/>
+        <NamedIndividual IRI="#MapaProvincia"/>
+        <NamedIndividual IRI="#Urbano2"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaEn"/>
+        <NamedIndividual IRI="#Pluviometro"/>
+        <NamedIndividual IRI="#Rural1"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaEn"/>
+        <NamedIndividual IRI="#Pluviometro"/>
+        <NamedIndividual IRI="#Urbano1"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaEn"/>
+        <NamedIndividual IRI="#Termometro"/>
+        <NamedIndividual IRI="#Rural2"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaEn"/>
+        <NamedIndividual IRI="#Veleta"/>
+        <NamedIndividual IRI="#Urbano2"/>
+    </ObjectPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nAgente"/>
+        <NamedIndividual IRI="#JJAP"/>
+        <Literal>Juan José Arzola Piñas</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#tamañoMapa"/>
+        <NamedIndividual IRI="#MapaProvincia"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">100</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#litrosPorMetroCuadrado"/>
+        <NamedIndividual IRI="#Pluviometro"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#float">33.33</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nAgente"/>
+        <NamedIndividual IRI="#RDVM"/>
+        <Literal>Ricardo David Villamar Monroy</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#tipoCasilla"/>
+        <NamedIndividual IRI="#Rural1"/>
+        <Literal>Rural</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#tipoCasilla"/>
+        <NamedIndividual IRI="#Rural2"/>
+        <Literal>Rural</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#grados"/>
+        <NamedIndividual IRI="#Termometro"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#float">42.4</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#tipoCasilla"/>
+        <NamedIndividual IRI="#Urbano1"/>
+        <Literal>Urbano</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#tipoCasilla"/>
+        <NamedIndividual IRI="#Urbano2"/>
+        <Literal>Urbano</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#kmH"/>
+        <NamedIndividual IRI="#Veleta"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#float">25.69</Literal>
+    </DataPropertyAssertion>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#estaCompuestoPor"/>
+        <Class IRI="#Mapa"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#estaEn"/>
+        <Class IRI="#Meteorologia"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#informaA"/>
+        <Class IRI="#Rol"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#investiga"/>
+        <Class IRI="#Supervisor"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#estaCompuestoPor"/>
+        <Class IRI="#Casilla"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#estaEn"/>
+        <Class IRI="#Casilla"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#informaA"/>
+        <Class IRI="#Rol"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#investiga"/>
+        <Class IRI="#Meteorologia"/>
+    </ObjectPropertyRange>
+    <DataPropertyDomain>
+        <DataProperty IRI="#grados"/>
+        <Class IRI="#Temperatura"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#kmH"/>
+        <Class IRI="#Viento"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#litrosPorMetroCuadrado"/>
+        <Class IRI="#Lluvia"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#nAgente"/>
+        <Class IRI="#Rol"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#tamañoMapa"/>
+        <Class IRI="#Mapa"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#tipoCasilla"/>
+        <Class IRI="#Casilla"/>
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#grados"/>
+        <Datatype abbreviatedIRI="xsd:float"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#kmH"/>
+        <Datatype abbreviatedIRI="xsd:float"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#litrosPorMetroCuadrado"/>
+        <Datatype abbreviatedIRI="xsd:float"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#nAgente"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#tamañoMapa"/>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#tipoCasilla"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
 </Ontology>
 
 
