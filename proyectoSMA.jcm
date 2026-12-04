@@ -34,7 +34,8 @@ mas proyectoSMA {
 
   workspace w {
     artifact c1: example.Counter(3)
-    artifact mapa: common.Mapa(20) //Tamaño fijo de 20x20
+    artifact mapa: common.Mapa(10) //Tamaño fijo de 10x10
+    artifact civiles: evacuation.PersCiviles(10)
   }
 
   
