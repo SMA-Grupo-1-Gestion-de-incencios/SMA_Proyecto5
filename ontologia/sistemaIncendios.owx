@@ -25,6 +25,9 @@
         <Class IRI="#CoordinadorExtincion"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#Incendio"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#Lluvia"/>
     </Declaration>
     <Declaration>
@@ -32,6 +35,12 @@
     </Declaration>
     <Declaration>
         <Class IRI="#Meteorologia"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Perimetro"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PersonaCivil"/>
     </Declaration>
     <Declaration>
         <Class IRI="#Rol"/>
@@ -49,6 +58,9 @@
         <Class IRI="#Viento"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#asegura"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#estaCompuestoPor"/>
     </Declaration>
     <Declaration>
@@ -59,6 +71,18 @@
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#investiga"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#protege"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#rodeadoPor"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#vigila"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#diametroMetros"/>
     </Declaration>
     <Declaration>
         <DataProperty IRI="#grados"/>
@@ -79,10 +103,25 @@
         <DataProperty IRI="#tipoCasilla"/>
     </Declaration>
     <Declaration>
+        <NamedIndividual IRI="#Civil1"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Civil2"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#FocoIncendio"/>
+    </Declaration>
+    <Declaration>
         <NamedIndividual IRI="#JJAP"/>
     </Declaration>
     <Declaration>
+        <NamedIndividual IRI="#LCP"/>
+    </Declaration>
+    <Declaration>
         <NamedIndividual IRI="#MapaProvincia"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PerimetroFoco"/>
     </Declaration>
     <Declaration>
         <NamedIndividual IRI="#Pluviometro"/>
@@ -132,6 +171,10 @@
         </ObjectExactCardinality>
     </SubClassOf>
     <SubClassOf>
+        <Class IRI="#Perimetro"/>
+        <Class IRI="#Incendio"/>
+    </SubClassOf>
+    <SubClassOf>
         <Class IRI="#Subastador"/>
         <Class IRI="#CoordinadorExtincion"/>
     </SubClassOf>
@@ -148,16 +191,40 @@
         <Class IRI="#Meteorologia"/>
     </SubClassOf>
     <ClassAssertion>
+        <Class IRI="#PersonaCivil"/>
+        <NamedIndividual IRI="#Civil1"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PersonaCivil"/>
+        <NamedIndividual IRI="#Civil2"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Incendio"/>
+        <NamedIndividual IRI="#FocoIncendio"/>
+    </ClassAssertion>
+    <ClassAssertion>
         <Class IRI="#Supervisor"/>
         <NamedIndividual IRI="#JJAP"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#CoordinadorEvacuacion"/>
+        <NamedIndividual IRI="#LCP"/>
     </ClassAssertion>
     <ClassAssertion>
         <Class IRI="#Mapa"/>
         <NamedIndividual IRI="#MapaProvincia"/>
     </ClassAssertion>
     <ClassAssertion>
+        <Class IRI="#Perimetro"/>
+        <NamedIndividual IRI="#PerimetroFoco"/>
+    </ClassAssertion>
+    <ClassAssertion>
         <Class IRI="#Lluvia"/>
         <NamedIndividual IRI="#Pluviometro"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#CoordinadorEmergencias"/>
+        <NamedIndividual IRI="#RDVM"/>
     </ClassAssertion>
     <ClassAssertion>
         <Class IRI="#Casilla"/>
@@ -183,6 +250,26 @@
         <Class IRI="#Viento"/>
         <NamedIndividual IRI="#Veleta"/>
     </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaEn"/>
+        <NamedIndividual IRI="#Civil1"/>
+        <NamedIndividual IRI="#Urbano2"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaEn"/>
+        <NamedIndividual IRI="#Civil2"/>
+        <NamedIndividual IRI="#Rural1"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaEn"/>
+        <NamedIndividual IRI="#FocoIncendio"/>
+        <NamedIndividual IRI="#Rural2"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#rodeadoPor"/>
+        <NamedIndividual IRI="#FocoIncendio"/>
+        <NamedIndividual IRI="#PerimetroFoco"/>
+    </ObjectPropertyAssertion>
     <ObjectPropertyAssertion>
         <ObjectProperty IRI="#informaA"/>
         <NamedIndividual IRI="#JJAP"/>
@@ -204,6 +291,41 @@
         <NamedIndividual IRI="#Veleta"/>
     </ObjectPropertyAssertion>
     <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#vigila"/>
+        <NamedIndividual IRI="#JJAP"/>
+        <NamedIndividual IRI="#MapaProvincia"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#asegura"/>
+        <NamedIndividual IRI="#LCP"/>
+        <NamedIndividual IRI="#PerimetroFoco"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaEn"/>
+        <NamedIndividual IRI="#LCP"/>
+        <NamedIndividual IRI="#Urbano1"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#informaA"/>
+        <NamedIndividual IRI="#LCP"/>
+        <NamedIndividual IRI="#RDVM"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#protege"/>
+        <NamedIndividual IRI="#LCP"/>
+        <NamedIndividual IRI="#Civil1"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#protege"/>
+        <NamedIndividual IRI="#LCP"/>
+        <NamedIndividual IRI="#Civil2"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#vigila"/>
+        <NamedIndividual IRI="#LCP"/>
+        <NamedIndividual IRI="#FocoIncendio"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
         <ObjectProperty IRI="#estaCompuestoPor"/>
         <NamedIndividual IRI="#MapaProvincia"/>
         <NamedIndividual IRI="#Rural1"/>
@@ -225,6 +347,11 @@
     </ObjectPropertyAssertion>
     <ObjectPropertyAssertion>
         <ObjectProperty IRI="#estaEn"/>
+        <NamedIndividual IRI="#PerimetroFoco"/>
+        <NamedIndividual IRI="#Rural2"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#estaEn"/>
         <NamedIndividual IRI="#Pluviometro"/>
         <NamedIndividual IRI="#Rural1"/>
     </ObjectPropertyAssertion>
@@ -232,6 +359,11 @@
         <ObjectProperty IRI="#estaEn"/>
         <NamedIndividual IRI="#Pluviometro"/>
         <NamedIndividual IRI="#Urbano1"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#informaA"/>
+        <NamedIndividual IRI="#RDVM"/>
+        <NamedIndividual IRI="#LCP"/>
     </ObjectPropertyAssertion>
     <ObjectPropertyAssertion>
         <ObjectProperty IRI="#estaEn"/>
@@ -244,14 +376,29 @@
         <NamedIndividual IRI="#Urbano2"/>
     </ObjectPropertyAssertion>
     <DataPropertyAssertion>
+        <DataProperty IRI="#diametroMetros"/>
+        <NamedIndividual IRI="#FocoIncendio"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#float">20.1</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
         <DataProperty IRI="#nAgente"/>
         <NamedIndividual IRI="#JJAP"/>
         <Literal>Juan José Arzola Piñas</Literal>
     </DataPropertyAssertion>
     <DataPropertyAssertion>
+        <DataProperty IRI="#nAgente"/>
+        <NamedIndividual IRI="#LCP"/>
+        <Literal>Lucía Cebrián Pérez</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
         <DataProperty IRI="#tamañoMapa"/>
         <NamedIndividual IRI="#MapaProvincia"/>
         <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">100</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#diametroMetros"/>
+        <NamedIndividual IRI="#PerimetroFoco"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">50.5</Literal>
     </DataPropertyAssertion>
     <DataPropertyAssertion>
         <DataProperty IRI="#litrosPorMetroCuadrado"/>
@@ -294,6 +441,10 @@
         <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#float">25.69</Literal>
     </DataPropertyAssertion>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#asegura"/>
+        <Class IRI="#CoordinadorEvacuacion"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#estaCompuestoPor"/>
         <Class IRI="#Mapa"/>
     </ObjectPropertyDomain>
@@ -309,6 +460,18 @@
         <ObjectProperty IRI="#investiga"/>
         <Class IRI="#Supervisor"/>
     </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#protege"/>
+        <Class IRI="#CoordinadorEvacuacion"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#vigila"/>
+        <Class IRI="#Rol"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#asegura"/>
+        <Class IRI="#Perimetro"/>
+    </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#estaCompuestoPor"/>
         <Class IRI="#Casilla"/>
@@ -325,6 +488,18 @@
         <ObjectProperty IRI="#investiga"/>
         <Class IRI="#Meteorologia"/>
     </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#protege"/>
+        <Class IRI="#PersonaCivil"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#vigila"/>
+        <Class IRI="#Mapa"/>
+    </ObjectPropertyRange>
+    <DataPropertyDomain>
+        <DataProperty IRI="#diametroMetros"/>
+        <Class IRI="#Incendio"/>
+    </DataPropertyDomain>
     <DataPropertyDomain>
         <DataProperty IRI="#grados"/>
         <Class IRI="#Temperatura"/>
@@ -349,6 +524,10 @@
         <DataProperty IRI="#tipoCasilla"/>
         <Class IRI="#Casilla"/>
     </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#diametroMetros"/>
+        <Datatype abbreviatedIRI="xsd:float"/>
+    </DataPropertyRange>
     <DataPropertyRange>
         <DataProperty IRI="#grados"/>
         <Datatype abbreviatedIRI="xsd:float"/>
