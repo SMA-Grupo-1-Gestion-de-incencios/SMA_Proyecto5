@@ -12,8 +12,8 @@ import java.util.LinkedList;
 public class Incendios extends Artifact {
 
 	void init(int tamano) {
-		int[][] matriz = new int[tamano][tamano];
-		// Inicialmente no hay incendios, toda la matriz a 0 (valor por defecto)
+		boolean[][] matriz = new boolean[tamano][tamano];
+		// Inicialmente no hay incendios, toda la matriz a false (valor por defecto)
 		defineObsProperty("focos", (Object) matriz);
 	}
 
@@ -21,18 +21,18 @@ public class Incendios extends Artifact {
 	@OPERATION
 	void get_posIncendioAdy(int x, int y, OpFeedbackParam<List<int[]>> newValueArg) {
 		ObsProperty prop = getObsProperty("focos");
-		int[][] matriz = (int[][]) prop.getValue();
+		boolean[][] matriz = (boolean[][]) prop.getValue();
 		int tam = matriz.length;
 
 		List<int[]> resultado = new ArrayList<>();
 		Queue<int[]> pendientes = new LinkedList<>();
 		boolean[][] visitadas = new boolean[tam][tam];
 
-		// Desplazamientos: arriba, abajo, izquierda y derecha
+		// Desplazamientos: arriba, abajo, izquierda y derecha (sin diagonales)
 		int[][] direcciones = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } };
 
-		// Comprobar si la posición inicial contiene un 2 (incendio)
-		if (x >= 0 && x < tam && y >= 0 && y < tam && matriz[x][y] == 2) {
+		// Comprobar si la posición inicial contiene un incendio
+		if (x >= 0 && x < tam && y >= 0 && y < tam && matriz[x][y]) {
 			pendientes.add(new int[] { x, y });
 			visitadas[x][y] = true;
 		}
@@ -51,7 +51,57 @@ public class Incendios extends Artifact {
 				int ny = cy + dir[1];
 				if (nx >= 0 && nx < tam && ny >= 0 && ny < tam && // La posición está dentro de la matriz
 						!visitadas[nx][ny] && // Aún no se ha visitado esta celda
-						matriz[nx][ny] == 2) { // Hay un incendio en la celda
+						matriz[nx][ny]) { // Hay un incendio en la celda
+					// Guardamos la posición para investigar más tarde sus adyacentes
+					pendientes.add(new int[] { nx, ny });
+					// Marcamos la celda como visitada
+					visitadas[nx][ny] = true;
+				}
+			}
+		}
+		newValueArg.set(resultado);
+	}
+
+	// Conociendo las posiciones de un incendio, devuelve las posiciones del perímetro asociado
+	@OPERATION
+	void get_perimetro(List<int[]> incendio, OpFeedbackParam<List<int[]>> newValueArg) {
+		ObsProperty prop = getObsProperty("focos");
+		boolean[][] matriz = (boolean[][]) prop.getValue();
+		int tam = matriz.length;
+
+		List<int[]> resultado = new ArrayList<>();
+		Queue<int[]> pendientes = new LinkedList<>();
+		boolean[][] visitadas = new boolean[tam][tam];
+
+		// Desplazamientos: arriba, abajo, izquierda y derecha (sin diagonales)
+		int[][] direcciones = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } };
+
+		// Añadimos a pendientes y visitadas las celdas con el incendio
+		for (int[] in : incendio) {
+			int x = in[0];
+			int y = in[1];
+			pendientes.add(new int[] { x, y });
+			visitadas[x][y] = true;
+		}
+
+		// Búsqueda en anchura, queremos encontrar todas las casillas conectadas
+		while (!pendientes.isEmpty()) {
+			int[] actual = pendientes.poll();
+			int cx = actual[0];
+			int cy = actual[1];
+			// Añadir la posición actual al resultado si no es parte del incendio
+			int[] res = new int[] { cx, cy };
+			if (!incendio.contains(res)) {
+				resultado.add(res);
+			}
+
+			// Explorar las cuatro posiciones adyacentes
+			for (int[] dir : direcciones) {
+				int nx = cx + dir[0];
+				int ny = cy + dir[1];
+				if (nx >= 0 && nx < tam && ny >= 0 && ny < tam && // La posición está dentro de la matriz
+						!visitadas[nx][ny] && // Aún no se ha visitado esta celda
+						!matriz[nx][ny]) { // No hay un incendio en la celda, será perímetro
 					// Guardamos la posición para investigar más tarde sus adyacentes
 					pendientes.add(new int[] { nx, ny });
 					// Marcamos la celda como visitada
