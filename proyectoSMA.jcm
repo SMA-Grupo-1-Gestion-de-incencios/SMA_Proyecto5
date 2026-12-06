@@ -36,6 +36,7 @@ mas proyectoSMA {
     artifact c1: example.Counter(3)
     artifact mapa: common.Mapa(10) //Tamaño fijo de 10x10
     artifact civiles: evacuation.PersCiviles(10)
+    artifact focos: common.Incendios(10)
   }
 
   
