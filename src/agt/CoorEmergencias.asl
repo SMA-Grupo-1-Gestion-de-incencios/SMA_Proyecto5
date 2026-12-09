@@ -46,6 +46,18 @@
         .print("Suscripción FIPA enviada al supervisor: ", Agente);
     }.
 
++agree(subscribe(alertas_incendio))[source(Agente)]
+    <- .print("Suscripción aceptada por ", Agente).
+
++refuse(subscribe(alertas_incendio))[source(Agente)]
+    <- .print("Suscripción rechazada por ", Agente).
+
++incendio(Id, Tipo, Ubicacion, Gravedad)[source(Agente)] : artefacto_centro(ArtefactoId)
+    <- .print("Alerta recibida de ",Agente, ": Foco ", Id, " (",Tipo,") en ",Ubicacion);
+        registrarIncidente(Id, Tipo, Ubicación, Gravedad)[artefacto_id(ArtefactoId)].
+
++incendio(Id, Tipo, Ubicacion, Gravedad)[source(Agente)] : not artefacto_centro(_)
+    <- .print("Alerta recibida de ", Agente, " (sin artefacto) Foco ", Id, " en ", Ubicacion).
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }
