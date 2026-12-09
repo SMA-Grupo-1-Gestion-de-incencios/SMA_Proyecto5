@@ -59,6 +59,13 @@
 +incendio(Id, Tipo, Ubicacion, Gravedad)[source(Agente)] : not artefacto_centro(_)
     <- .print("Alerta recibida de ", Agente, " (sin artefacto) Foco ", Id, " en ", Ubicacion).
 
+// PARTE LUCIA - EVACUAR
+
+// PARTE JUANJO - DETECTAR
+
+// PARTE SERGIO - EXTINGUIR
+
+
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }
 
