@@ -12,6 +12,8 @@
 
 /* Initial beliefs and rules */
 
+
+
 /* Initial goals */
 
 !start.
@@ -19,9 +21,31 @@
 /* Plans */
 
 +!start : true
-    <- .print("hello world.");
+    <- .print("Coordinador de Emergencias iniciado.");
        .date(Y,M,D); .time(H,Min,Sec,MilSec); // get current date & time
-       +started(Y,M,D,H,Min,Sec).             // add a new belief
+       +started(Y,M,D,H,Min,Sec);      // add a new belief
+       !conectar_centro_emergencias;
+       !suscribirse_a_vigilancia.
+
+//Así busco y hago focus a mi artefacto cuando exista en el workspace
++!conectar_centro_emergencias 
+    <- lookupArtifact("centro_emergencias", ArtefactoId);
+    focus(ArtefactoId);
+    +artefacto_centro(ArtefactoId);
+    .print("Conectado al artefacto CentroDeEmergencias.").
+
+//Evita que el agente falle en caso de no estar creado en el .jcm
+-!conectar_centro_emergencias
+    <- .print("Aviso: Artefacto 'centro_emergencias' no encontrado aún.").
+
+// --- PARTE PROTOCOLO FIPA SUBSCRIBE ---
+// Para buscar agentes que tengan el rol de Supervisor en Moise
++!suscribirse_a_vigilancia
+    <- for (play(Agente, supervisor, _)){
+        .send(Agente, tell, subscribe(alertas_incendio));
+        .print("Suscripción FIPA enviada al supervisor: ", Agente);
+    }.
+
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }
