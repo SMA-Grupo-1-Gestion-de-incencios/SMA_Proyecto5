@@ -11,13 +11,33 @@ import java.util.LinkedList;
 
 public class Incendios extends Artifact {
 
+	private boolean activo = false;
+
 	void init(int tamano) {
 		boolean[][] matriz = new boolean[tamano][tamano];
 		// Inicialmente no hay incendios, toda la matriz a false (valor por defecto)
 		defineObsProperty("focos", (Object) matriz);
+
+		activo = true;
+
+		execInternalOp("generarIncendio");
 	}
 
-	// Dada una posición, devolverá las posiciones adyacentes en las que hay incendios
+	@INTERNAL_OPERATION
+	void generarIncendio() {
+		ObsProperty prop = getObsProperty("focos");
+		boolean[][] matriz = (boolean[][]) prop.getValue();
+		int tam = matriz.length;
+
+		Random rand = new Random();
+		while (activo) {
+			matriz[rand.nextInt(tam)][rand.nextInt(tam)] = true; // Se genera un incendio en una posición aleatoria
+			await_time(10000);
+		}
+	}
+
+	// Dada una posición, devolverá las posiciones adyacentes en las que hay
+	// incendios
 	@OPERATION
 	void get_posIncendioAdy(int x, int y, OpFeedbackParam<List<int[]>> newValueArg) {
 		ObsProperty prop = getObsProperty("focos");
@@ -37,7 +57,8 @@ public class Incendios extends Artifact {
 			visitadas[x][y] = true;
 		}
 
-		// Búsqueda en anchura, queremos encontrar todas las casillas conectadas con la inicial
+		// Búsqueda en anchura, queremos encontrar todas las casillas conectadas con la
+		// inicial
 		while (!pendientes.isEmpty()) {
 			int[] actual = pendientes.poll();
 			int cx = actual[0];
@@ -62,7 +83,8 @@ public class Incendios extends Artifact {
 		newValueArg.set(resultado);
 	}
 
-	// Conociendo las posiciones de un incendio, devuelve las posiciones del perímetro asociado
+	// Conociendo las posiciones de un incendio, devuelve las posiciones del
+	// perímetro asociado
 	@OPERATION
 	void get_perimetro(List<int[]> incendio, OpFeedbackParam<List<int[]>> newValueArg) {
 		ObsProperty prop = getObsProperty("focos");
