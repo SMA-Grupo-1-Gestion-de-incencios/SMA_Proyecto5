@@ -15,13 +15,13 @@
 mas proyectoSMA {
 
   agent emergenciaA: coorEmergencias.asl {
-    roles : coorEmergencias in detectar, coorEmergencias in extinguir, coorEmergencias in evacuar
+    focus: map::w.mapa
   }
   agent emergenciaB: coorEmergencias.asl {
-    roles : coorEmergencias in detectar, coorEmergencias in extinguir, coorEmergencias in evacuar
+    focus: map::w.mapa
   }
   agent emergenciaC: coorEmergencias.asl {
-    roles : coorEmergencias in detectar, coorEmergencias in extinguir, coorEmergencias in evacuar
+    focus: map::w.mapa
   }
 
   agent bob: supervisor.asl {

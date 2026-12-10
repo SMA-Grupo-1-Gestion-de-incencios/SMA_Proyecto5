@@ -12,7 +12,7 @@
 
 /* Initial beliefs and rules */
 
- coordinador_jefe(emergeciaA).
+ coordinador_jefe(emergenciaA).
 
 /* Initial goals */
 
