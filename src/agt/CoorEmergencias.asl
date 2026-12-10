@@ -52,7 +52,7 @@
 // --- PARTICIPE EMERGENCIA A ---
 +subscribe(alertas_emergencia)[source(Agente)] : .my_name(Yo) & coordinador_jefe(Yo) & not suscriptor(Agente,alertas_emergencia)
     <- +suscriptor(Agente, alertas_emergencia);
-        .print("[FIPA-Subscribe] Aceptando suscripción de ", Agente, " para ", TipoAlerta);
+        .print("[FIPA-Subscribe] Aceptando suscripción de ", Agente, " para alertas_emergencia");
         .send(Agente, tell, agree(subscribe(alertas_emergencia))).
     
 +subscribe(TipoAlerta)[source(Agente)] : .my_name(Yo) & coordinador_jefe(Yo) & TipoAlerta \== alertas_emergencia
