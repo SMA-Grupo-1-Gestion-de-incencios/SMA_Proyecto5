@@ -14,12 +14,20 @@
 
 mas proyectoSMA {
 
+  agent emergenciaA: CoorEmergencias.asl {
+    roles : coorEmergencias in detectar, coorEmergencias in extinguir, coorEmergencias in evacuar
+  }
+  agent emergenciaB: CoorEmergencias.asl {
+    roles : coorEmergencias in detectar, coorEmergencias in extinguir, coorEmergencias in evacuar
+  }
+  agent emergenciaC: CoorEmergencias.asl {
+    roles : coorEmergencias in detectar, coorEmergencias in extinguir, coorEmergencias in evacuar
+  }
+
   agent bob: supervisor.asl {
     focus: map::w.mapa
   }
-  agent alice: coorEmergencias.asl {
-    focus: map::w.mapa
-  }
+
   agent carol: coorEvacuacion.asl {
     focus: map::w.mapa
   }
@@ -36,25 +44,23 @@ mas proyectoSMA {
     artifact c1: example.Counter(3)
     artifact mapa: common.Mapa(10) //Tamaño fijo de 10x10
     artifact civiles: evacuation.PersCiviles(10)
+    // artifact centro_emergencias: emergencias.CentroDeEmergencias
   }
 
   
   organisation o: org.xml {
     group g1 : organizacion {
-
       // Grupo de detección
       group g2 : detectar {
-        players: bob supervisor, alice coorEmergencias
+        players: bob supervisor, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
       }
-
       // Grupo de evacuación
       group g3 : evacuar {
-        players: alice coorEmergencias, carol coorEvacuacion
+        players: carol coorEvacuacion, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
       }
-
       // Grupo de extinción
       group g4 : extinguir {
-        players: alice coorEmergencias, david coorExtincion, david_sub subastador
+        players: david coorExtincion, david_sub subastador, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
       }
     }
   }
