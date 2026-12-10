@@ -22,8 +22,14 @@ mas proyectoSMA {
     focus: map::w.mapa
   }
   
-  agent carol: coorEvacuacion.asl {
-    focus: map::w.mapa
+  agent evacuadorA: coorEvacuacion.asl {
+    focus: map::w.mapa, pc::civiles
+  }
+  agent evacuadorB: coorEvacuacion.asl {
+    focus: map::w.mapa, pc::civiles
+  }
+  agent evacuadorC: coorEvacuacion.asl {
+    focus: map::w.mapa, pc::civiles
   }
 
   agent david: coorExtincion.asl {
@@ -31,7 +37,7 @@ mas proyectoSMA {
   }
 
   agent david_sub: subastador.asl {
-    //focus: w.c1 
+    focus: w.c1 
   }
 
   workspace w {
@@ -52,7 +58,7 @@ mas proyectoSMA {
 
       // Grupo de evacuación
       group g3 : evacuar {
-        players: alice coorEmergencias, carol coorEvacuacion
+        players: alice coorEmergencias, evacuadorA coorEvacuacion, evacuadorB coorEvacuacion, evacuadorC coorEvacuacion
         responsible-for: esquema_g3
       }
 
