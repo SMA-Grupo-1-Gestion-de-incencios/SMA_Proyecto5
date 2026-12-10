@@ -46,11 +46,11 @@
 // ### PARTE PROTOCOLO FIPA SUBSCRIBE ###
 // --- INICIADOR EMERGENCIA B / C ENVIA SOLICITUD ---
 +!iniciar_suscripcion(Jefe, TipoAlerta)
-    <- -print("[FIPA-Subscribe] Enviando 'subscribe' a ", Jefe, " sobre: ", TipoAlerta);
+    <- .print("[FIPA-Subscribe] Enviando 'subscribe' a ", Jefe, " sobre: ", TipoAlerta);
         .send(Jefe, tell, subscribe(TipoAlerta)).
 
 // --- PARTICIPE EMERGENCIA A ---
-+subscribe(alertas_emergencias)[source(Agente)] : .my_name(Yo) & coordinador_jefe(Yo) & not suscriptor(Agente,alertas_emergencia)
++subscribe(alertas_emergencia)[source(Agente)] : .my_name(Yo) & coordinador_jefe(Yo) & not suscriptor(Agente,alertas_emergencia)
     <- +suscriptor(Agente, alertas_emergencia);
         .print("[FIPA-Subscribe] Aceptando suscripción de ", Agente, " para ", TipoAlerta);
         .send(Agente, tell, agree(subscribe(alertas_emergencia))).
