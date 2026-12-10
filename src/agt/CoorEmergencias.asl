@@ -75,11 +75,11 @@
     }.
 
 // --- INICIADOR RECEPCIÓN DE NOTIFICACIONES DEL COOR JEFE ---
-inform(alertas_emergencia, incendio(Id, Tipo, Ubicacion, Gravedad))[source(Jefe)]
++inform(alertas_emergencia, incendio(Id, Tipo, Ubicacion, Gravedad))[source(Jefe)]
     <- +incendio(Id, Tipo, Ubicacion, Gravedad);
         .print("[FIPA-Subscribe] Recibido 'inform' de ", Jefe, ": Foco ", Id, " (", Tipo, ") en ", Ubicacion, " [Gravedad: ", Gravedad, "]").
 
-inform(alertas_emergencia, cierre_emergencia(Id))[source(Jefe)]
++inform(alertas_emergencia, cierre_emergencia(Id))[source(Jefe)]
     <- -incendio(Id, _, _, _);
         .print("[FIPA-Subscribe] Recibido cierre del foco ", Id, " desde ", Jefe).
 
