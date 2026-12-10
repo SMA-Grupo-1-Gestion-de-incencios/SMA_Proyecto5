@@ -12,62 +12,135 @@
 
 /* Initial beliefs and rules */
 
-
+ coordinador_jefe(emergeciaA).
 
 /* Initial goals */
 
 !start.
 
+
 /* Plans */
 
+/* ARRANQUE Y CONEXIÓN AL ARTEFACTO PROPIO */
 +!start : true
-    <- .print("Coordinador de Emergencias iniciado.");
-       .date(Y,M,D); .time(H,Min,Sec,MilSec); // get current date & time
-       +started(Y,M,D,H,Min,Sec);      // add a new belief
-       !conectar_centro_emergencias;
-       !suscribirse_a_vigilancia.
-
-//Así busco y hago focus a mi artefacto cuando exista en el workspace
+    <- .my_name(Yo);
+        !conectar_centro_emergencias;
+       if (coordinador_jefe(Yo)){
+        .print("[",Yo,"] Iniciado como Coordinador principal 112.");
+       } else{
+        ?coordinador_jefe(Jefe);
+        .print("[",Yo,"] Iniciado como Coordinador Auxiliar.");
+        !iniciar_suscripcion(Jefe,alertas_emergencia);
+       }.
+        //Así busco y hago focus a mi artefacto cuando exista en el workspace
 +!conectar_centro_emergencias 
     <- lookupArtifact("centro_emergencias", ArtefactoId);
-    focus(ArtefactoId);
-    +artefacto_centro(ArtefactoId);
-    .print("Conectado al artefacto CentroDeEmergencias.").
+        focus(ArtefactoId);
+        +artefacto_centro(ArtefactoId);
+        .print("Conectado al artefacto CentroDeEmergencias.").
 
-//Evita que el agente falle en caso de no estar creado en el .jcm
+        //Evita que el agente falle en caso de no estar creado en el .jcm
 -!conectar_centro_emergencias
-    <- .print("Aviso: Artefacto 'centro_emergencias' no encontrado aún.").
+    <- .print("Aviso: Artefacto 'centro_emergencias' aún no instanciado (modo espera).").
 
-// --- PARTE PROTOCOLO FIPA SUBSCRIBE ---
-// Para buscar agentes que tengan el rol de Supervisor en Moise
-+!suscribirse_a_vigilancia
-    <- for (play(Agente, supervisor, _)){
-        .send(Agente, tell, subscribe(alertas_incendio));
-        .print("Suscripción FIPA enviada al supervisor: ", Agente);
+// ### PARTE PROTOCOLO FIPA SUBSCRIBE ###
+// --- INICIADOR EMERGENCIA B / C ENVIA SOLICITUD ---
++!iniciar_suscripcion(Jefe, TipoAlerta)
+    <- -print("[FIPA-Subscribe] Enviando 'subscribe' a ", Jefe, " sobre: ", TipoAlerta);
+        .send(Jefe, tell, subscribe(TipoAlerta)).
+
+// --- PARTICIPE EMERGENCIA A ---
++subscribe(TipoAlerta)[source(Agente)] : .my_name(Yo) & coordinador_jefe(Yo) & TipoAlerta == alertas_emergencias & not suscriptor(Agente,TipoAlerta)
+    <- +suscriptor(Agente, TipoAlerta);
+        .print("[FIPA-Subscribe] Aceptando suscripción de ", Agente, " para ", TipoAlerta);
+        .send(Agente, tell, agree(subscribe(TipoAlerta))).
+    
++subscribe(TipoAlerta)[source(Agente)] : .my_name(Yo) & coordinador_jefe(Yo) & TipoAlerta \== alertas_emergencia
+    <- .print("[FIPA-Subscribe] Rechazando suscripción de ", Agente, " (Tipo de alerta no soportado: ", TipoAlerta, ")");
+        .send(Agente, tell, refuse(subscribe(TipoAlerta), tipoalerta_no_valido)).
+
+// --- INICIADOR RESPUESTAS DE PROTOCOLO ---
++agree(subscribe(TipoAlerta))[source(Jefe)]
+    <-  +suscrito_a(Jefe,TipoAlerta);
+        .print("[FIPA-Subscribe] Suscripción confirmada por ", Jefe, " (", TipoAlerta, ").").
+
++refuse(subscribe(TipoAlerta), Motivo)[source(Jefe)]
+    <- .print("[FIPA-Subscribe] Suscripción rechazada por ", Jefe, ". Motivo: ", Motivo).
+
+// --- PARTICIPANTE EMERGENCIA A, DIFUSION DE NOTIFICACIONES ---
++!notificar_suscriptores(Evento) : .my_name(Yo) & coordinador_jefe(Yo)
+    <- for (suscriptor(Agente, alertas_emergencia)){
+        .print("[FIPA-Subscribe] Enviando 'inform' a ", Agente, ": ", Evento);
+        .send(Agente, tell, inform(alertas_emergencia, Evento));
     }.
 
-+agree(subscribe(alertas_incendio))[source(Agente)]
-    <- .print("Suscripción aceptada por ", Agente).
+// --- INICIADOR RECEPCIÓN DE NOTIFICACIONES DEL COOR JEFE ---
+inform(alertas_emergencia, incendio(Id, Tipo, Ubicacion, Gravedad))[source(Jefe)]
+    <- +incendio(Id, Tipo, Ubicacion, Gravedad);
+        .print("[FIPA-Subscribe] Recibido 'inform' de ", Jefe, ": Foco ", Id, " (", Tipo, ") en ", Ubicacion, " [Gravedad: ", Gravedad, "]").
 
-+refuse(subscribe(alertas_incendio))[source(Agente)]
-    <- .print("Suscripción rechazada por ", Agente).
+inform(alertas_emergencia, cierre_emergencia(Id))[source(Jefe)]
+    <- -incendio(Id, _, _, _);
+        .print("[FIPA-Subscribe] Recibido cierre del foco ", Id, " desde ", Jefe).
 
-+incendio(Id, Tipo, Ubicacion, Gravedad)[source(Agente)] : artefacto_centro(ArtefactoId)
-    <- .print("Alerta recibida de ",Agente, ": Foco ", Id, " (",Tipo,") en ",Ubicacion);
-        registrarIncidente(Id, Tipo, Ubicación, Gravedad)[artefacto_id(ArtefactoId)].
+// --- INICIADOR -> PARTICIPANTE, CANCELACIÓN DE SUSCRIPCIÓN ---
++!cancelar_suscripcion(Jefe, TipoAlerta) : suscrito_a(Jefe, TipoAlerta)
+    <- .send(Jefe, tell, cancel(subscribe(TipoAlerta)));
+        -suscrito_a(Jefe, TipoAlerta);
+        .print("[FIPA-Subscribe] Cancelación enviada a ", Jefe, " para ", TipoAlerta).
 
-+incendio(Id, Tipo, Ubicacion, Gravedad)[source(Agente)] : not artefacto_centro(_)
-    <- .print("Alerta recibida de ", Agente, " (sin artefacto) Foco ", Id, " en ", Ubicacion).
++cancel(subscribe(TipoAlerta))[source(Agente)] : suscriptor(Agente, TipoAlerta)
+    <- -suscriptor(Agente, TipoAlerta);
+        .send(Agente, tell, inform_done(cancel(subscribe(TipoAlerta))));
+        .print("[FIPA-Subscribe] Subscripción de ", Ag, " cancelada correctamente.").
 
-// PARTE LUCIA - EVACUAR
+/* --- Registro interno y reacción a propiedades observables del artefacto --- */
++!registrar_nuevo_foco(Id, Tipo, Ubicacion, Gravedad) : artefacto_centro(ArtefactoId)
+    <- +incendio(Id, Tipo, Ubicacion, Gravedad);
+    registrarIncidente(Id, Tipo, Ubicacion, Gravedad)[artifact_id(ArtefactoId)];
+    !notificar_suscriptores(incendio(Id, Tipo, Ubicacion, Gravedad)).
 
-// PARTE JUANJO - DETECTAR
++foco_prioritario(Id, Gravedad)
+    <- .print(">>> [CentroDeEmergencias] Foto prioritario actualizado: ", Id, " (Gravedad: ", Gravedad, ")").
 
-// PARTE SERGIO - EXTINGUIR
+/* --- Metas de Moise (org.xml) --- */
+// --- Grupo Detectar; Esquema detectarIncendio; Mision planear_contencion;
++!avisar : incendio(Id, Tipo, Ubicacion, Gravedad)
+    <- .print("[Moise - avisar] Emitiendo aviso estructurado del foco ", Id, " en ", Ubicacion);
+    !notificar_suscriptores(incendio(Id, Tipo, Ubicacion, Gravedad)).
+
++!avisar
+    <- .print("[Moise - avisar] Sin focos registrado aún; en espera de alertas.").
+
++!planear : foco_prioritario(Id, Gravedad)
+    <- .print("[Moise - planear] Planificando acciones de coordinación para foco prioritario ", Id, " (Gravedad: ", Gravedad, ")").
+
++!planear
+    <- .print("[Moise - planear] Planificando contención con la información disponible.").
+
+// --- Grupo Etinguir; Esquema extincionIncendio; Mision mAdjudicar
++!adjudicar : incendio(Id,Tipo, Ubicacion, Gravedad)
+    <- .print("[Moise - adjudicar] Adjudicando zona de extinción para foco ", Id, " en ", Ubicacion).
+
++!adjudicar
+    <- .print("[Moise - adjudicar] En espera de foco para adjudicar extinción.").
+
++!finalizar : incendio(Id, _, _, _) & artefacto_centro(ArtefactoId)
+    <- .print("[Moise - finalizar] Cerrando adjucación de extinción del foco ", Id);
+    actualizarEstado(Id, "CONTROLADO")[artifact_id(ArtefactoId)];
+    !notificar_suscriptores(cierre_emergencia(Id)).
+
++!finalizar
+    <- .print("[Moise - finalizar_evacuacion] Confirmado fin de peligro y cierre de evacuación.").
+
+// PARTE LUCIA - EVACUAR Añadir únicamente los planes de comunicación para el Contract Net de evacuación (cfp / propose / accept-proposal / etc.)
+
+// PARTE JUANJO - DETECTAR Añadir aquí únicamente los planes receptores para el protocolo de vigilancia. Cuando recibáis un foco, podéis llamar a: !registrar_nuevo_foco(Id, Tipo, Ubicacion, Gravedad).
+
+// PARTE SERGIO - EXTINGUIR Añadir aquí únicamente los planes de comunicación entre coorEmergencias y coorExtincion.
 
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }
-
 // uncomment the include below to have an agent compliant with its organisation
 { include("$moise/asl/org-obedient.asl") }
