@@ -14,13 +14,13 @@
 
 mas proyectoSMA {
 
-  agent emergenciaA: CoorEmergencias.asl {
+  agent emergenciaA: "CoorEmergencias.asl" {
     roles : coorEmergencias in detectar, coorEmergencias in extinguir, coorEmergencias in evacuar
   }
-  agent emergenciaB: CoorEmergencias.asl {
+  agent emergenciaB: "CoorEmergencias.asl" {
     roles : coorEmergencias in detectar, coorEmergencias in extinguir, coorEmergencias in evacuar
   }
-  agent emergenciaC: CoorEmergencias.asl {
+  agent emergenciaC: "CoorEmergencias.asl" {
     roles : coorEmergencias in detectar, coorEmergencias in extinguir, coorEmergencias in evacuar
   }
 
