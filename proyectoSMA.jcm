@@ -20,14 +20,11 @@ mas proyectoSMA {
   agent emergenciaB: coorEmergencias.asl {
     focus: map::w.mapa
   }
-  agent emergenciaC: coorEmergencias.asl {
+
+  agent alice: coorEmergencias.asl {
     focus: map::w.mapa
   }
-
-  agent bob: supervisor.asl {
-    focus: map::w.mapa
-  }
-
+  
   agent carol: coorEvacuacion.asl {
     focus: map::w.mapa
   }
@@ -52,16 +49,22 @@ mas proyectoSMA {
     group g1 : organizacion {
       // Grupo de detección
       group g2 : detectar {
-        players: bob supervisor, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
+        players: bob supervisor, alice coorEmergencias
+        responsible-for: esquema_g2
       }
       // Grupo de evacuación
       group g3 : evacuar {
-        players: carol coorEvacuacion, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
+        players: alice coorEmergencias, carol coorEvacuacion
+        responsible-for: esquema_g3
       }
       // Grupo de extinción
       group g4 : extinguir {
-        players: david coorExtincion, david_sub subastador, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
+        players: alice coorEmergencias, david coorExtincion, david_sub subastador
+        responsible-for: esquema_g4
       }
     }
+    scheme esquema_g2 : detectarIncendio
+    scheme esquema_g3 : evacuacionIncendio
+    scheme esquema_g4 : extincionIncendio
   }
 }
