@@ -16,13 +16,16 @@ mas proyectoSMA {
 
   agent emergenciaA: coorEmergencias.asl {
     focus: map::w.mapa
+    focus: w.centro_emergencias
   }
   agent emergenciaB: coorEmergencias.asl {
     focus: map::w.mapa
+    focus: w.centro_emergencias
   }
 
   agent emergenciaC: coorEmergencias.asl {
     focus: map::w.mapa
+    focus: w.centro_emergencias
   }
   
   agent carol: coorEvacuacion.asl {

@@ -33,11 +33,8 @@
         !iniciar_suscripcion(Jefe,alertas_emergencia);
        }.
         //Así busco y hago focus a mi artefacto cuando exista en el workspace
-+!conectar_centro_emergencias 
-    <- joinWorkspace("w", WId);
-        lookupArtifact("centro_emergencias", ArtefactoId)[wid(WId)];
-        focus(ArtefactoId);
-        +artefacto_centro(ArtefactoId);
++!conectar_centro_emergencias : focused(_, centro_emergencias, ArtefactoId)
+    <- +artefacto_centro(ArtefactoId);
         .print("Conectado al artefacto CentroDeEmergencias.").
 
         //Evita que el agente falle en caso de no estar creado en el .jcm
