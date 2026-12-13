@@ -20,8 +20,8 @@ public class RecursoExtincion extends Artifact {
 		if(getCurrentOpAgentId().equals(agente)){
 			try {
 				execLinkedOp(
-					lookupArtifact("foco"),
-					"solicitar", x, y
+					lookupArtifact("Incendios"),
+					"extinguirIncendio", x, y
 				);
 				agente = null; // Se vacía el agente para la siguiente subasta
 
