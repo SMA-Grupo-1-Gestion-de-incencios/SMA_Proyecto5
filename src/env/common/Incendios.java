@@ -134,8 +134,9 @@ public class Incendios extends Artifact {
 		newValueArg.set(resultado);
 	}
 
-	// Extinguir un incendio en una posición dada
-	@OPERATION
+	// Extinguir un incendio en una posición dada, se realiza desde
+	// el artefacto RecursoExtincion, asique va con @LINK
+	@LINK
 	void extinguirIncendio(int x, int y){
 		ObsProperty prop = getObsProperty("focos");
 		boolean[][] matriz = (boolean[][]) prop.getValue();
