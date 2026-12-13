@@ -138,7 +138,22 @@
 // PARTE JUANJO - DETECTAR Añadir aquí únicamente los planes receptores para el protocolo de vigilancia. Cuando recibáis un foco, podéis llamar a: !registrar_nuevo_foco(Id, Tipo, Ubicacion, Gravedad).
 
 // PARTE SERGIO - EXTINGUIR Añadir aquí únicamente los planes de comunicación entre coorEmergencias y coorExtincion.
+// Adjudicar una casilla (X, Y) a un agente de extinción libre
++!adjudicar_zona_extincion(X, Y) : artefacto_centro(ArtId)
+    <- adjudicarAgente(X, Y, Agente)[artifact_id(ArtId)];
+       if (Agente \== "NINGUNO") {
+           .print("[Extinción] Enviando adjudicacion(", X, ",", Y, ") a ", Agente);
+           .send(Agente, tell, adjudicacion(X, Y));
+       } else {
+           .print("[Extinción] No hay agentes libres para (", X, ",", Y, ").");
+       }.
 
+// Recibir aviso de extinción completada, liberar al agente y enviarle 'finalizar'
++extinguido[source(Agente)] : artefacto_centro(ArtId)
+    <- .print("[Extinción] ", Agente, " informa de incendio extinguido. Enviando 'finalizar'.");
+       liberarAgente(Agente)[artifact_id(ArtId)];
+       .send(Agente, tell, finalizar).
+       
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }
