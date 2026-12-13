@@ -34,7 +34,8 @@
        }.
         //Así busco y hago focus a mi artefacto cuando exista en el workspace
 +!conectar_centro_emergencias 
-    <- lookupArtifact("centro_emergencias", ArtefactoId);
+    <- joinWorkspace("w", WId);
+        lookupArtifact("centro_emergencias", ArtefactoId)[wid(WId)];
         focus(ArtefactoId);
         +artefacto_centro(ArtefactoId);
         .print("Conectado al artefacto CentroDeEmergencias.").
@@ -153,7 +154,7 @@
     <- .print("[Extinción] ", Agente, " informa de incendio extinguido. Enviando 'finalizar'.");
        liberarAgente(Agente)[artifact_id(ArtId)];
        .send(Agente, tell, finalizar).
-       
+
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }
