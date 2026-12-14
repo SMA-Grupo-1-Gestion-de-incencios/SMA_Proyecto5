@@ -14,12 +14,17 @@
 
 mas proyectoSMA {
 
-  agent bob: supervisor.asl {
+  agent emergenciaA: coorEmergencias.asl {
     focus: map::w.mapa
   }
+  agent emergenciaB: coorEmergencias.asl {
+    focus: map::w.mapa
+  }
+
   agent alice: coorEmergencias.asl {
     focus: map::w.mapa
   }
+  
   agent carol: coorEvacuacion.asl {
     focus: map::w.mapa
   }
@@ -42,21 +47,24 @@ mas proyectoSMA {
   
   organisation o: org.xml {
     group g1 : organizacion {
-
       // Grupo de detección
       group g2 : detectar {
         players: bob supervisor, alice coorEmergencias
+        responsible-for: esquema_g2
       }
-
       // Grupo de evacuación
       group g3 : evacuar {
         players: alice coorEmergencias, carol coorEvacuacion
+        responsible-for: esquema_g3
       }
-
       // Grupo de extinción
       group g4 : extinguir {
         players: alice coorEmergencias, david coorExtincion, david_sub subastador
+        responsible-for: esquema_g4
       }
     }
+    scheme esquema_g2 : detectarIncendio
+    scheme esquema_g3 : evacuacionIncendio
+    scheme esquema_g4 : extincionIncendio
   }
 }
