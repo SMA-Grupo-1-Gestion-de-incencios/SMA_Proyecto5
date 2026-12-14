@@ -27,10 +27,6 @@ nPersonasEvacuadas(0). //Inicialmente no se ha evacuado a nadie.
     .print("Me comprometo con la misión de evacuar...");
     commitMission(mEvacuar)[artifact_id(esquema_g3)].
 
-+!commitFinalizar <-
-    .print("Me comprometo con la misión de finalizar la comunicacion...");
-    commitMission(mComunicarFin)[artifact_id(esquema_g3)].
-
 
 // --- Misión Comunicación Inicial ---
 +cfp(Id, evacuar_zona(X1,Y1))[source(Iniciador)] : disponible("si") <-
@@ -98,8 +94,7 @@ nPersonasEvacuadas(0). //Inicialmente no se ha evacuado a nadie.
 
 // La segunda lista es la zona que rodea a la primera (siendo posiciones de una matriz),
 // por lo que siempre tendrá igual o superior longitud que la primera lista.
-+!sacarCiviles([],_) <-
-    .print("Se ha comprobado toda la zona indicada").
++!sacarCiviles([],_) <- true. //No hacemos nada
 +!sacarCiviles([[X1,Y1]|F], [[X2,Y2]|P]) <- 
     pc::mover_civiles(X1,Y1, X2,Y2, Npersonas);
     ?nPersonasEvacuadas(N);
@@ -108,15 +103,15 @@ nPersonasEvacuadas(0). //Inicialmente no se ha evacuado a nadie.
     !sacarCiviles(F,P).
 
 +!asegurar_perimetro <-
-    .print("--- Pendiente de saber cuándo se termina un incendio");
-    !commitFinalizar.
+    .print("--- Pendiente de saber cuándo se termina un incendio").
 
 
 // --- Misión Comunicación Final ---
 +!finalizar_evacuacion : elegidoPara(Id) & comunicacion(Id, Iniciador) <-
     ?nPersonasEvacuadas(N);
+    ?zonaAevacuar(X,Y);
     .print("El incendio ",Id," ha finalizado. He evacuado a ",N," personas");
-    .send(Iniciador, tell, inform_result(Id, N));
+    .send(Iniciador, tell, inform_result(Id, N, X,Y));
     -+disponible("si");
     .print("Vuelvo a estar disponible para más evacuaciones");
     //Reiniciamos el contador de personas evacuadas y borramos la información de la comunicación
