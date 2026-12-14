@@ -117,7 +117,7 @@ public class Incendios extends Artifact {
 
 	// ---- Parte Juanjo buscar_incendio ----
 	@OPERATION
-	void buscarIncendio(OpFeedbackParam<Term> newValueArg){
+	void buscar_incendio(OpFeedbackParam<Term> newValueArg){
 		ObsProperty prop = getObsProperty("focos");
 		boolean[][] matriz = (boolean[][]) prop.getValue();
 		int tam = matriz.length;
