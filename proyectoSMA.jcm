@@ -16,13 +16,16 @@ mas proyectoSMA {
 
   agent emergenciaA: coorEmergencias.asl {
     focus: map::w.mapa
+    focus: w.centro_emergencias
   }
   agent emergenciaB: coorEmergencias.asl {
     focus: map::w.mapa
+    focus: w.centro_emergencias
   }
 
-  agent alice: coorEmergencias.asl {
+  agent emergenciaC: coorEmergencias.asl {
     focus: map::w.mapa
+    focus: w.centro_emergencias
   }
   
   agent carol: coorEvacuacion.asl {
@@ -41,7 +44,8 @@ mas proyectoSMA {
     artifact c1: example.Counter(3)
     artifact mapa: common.Mapa(10) //Tamaño fijo de 10x10
     artifact civiles: evacuation.PersCiviles(10)
-    artifact focos: common.Incendios(10)
+    artifact centro_emergencias: common.emergencias.CentroDeEmergencias
+    //artifact focos: common.Incendios(10)
   }
 
   
@@ -49,17 +53,17 @@ mas proyectoSMA {
     group g1 : organizacion {
       // Grupo de detección
       group g2 : detectar {
-        players: bob supervisor, alice coorEmergencias
+        players: bob supervisor, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
         responsible-for: esquema_g2
       }
       // Grupo de evacuación
       group g3 : evacuar {
-        players: alice coorEmergencias, carol coorEvacuacion
+        players: emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias, carol coorEvacuacion
         responsible-for: esquema_g3
       }
       // Grupo de extinción
       group g4 : extinguir {
-        players: alice coorEmergencias, david coorExtincion, david_sub subastador
+        players: emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias, david coorExtincion, david_sub subastador
         responsible-for: esquema_g4
       }
     }
