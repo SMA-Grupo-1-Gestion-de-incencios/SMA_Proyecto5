@@ -151,12 +151,14 @@
         <goal id="protegerMaterialmente" ttf="5 minutes" ds="Proceso de extinción del incendio">
             <plan operator="sequence">
                 <goal id="adjudicar" ttf="1 minute" ds="Adjudica una zona del mapa con incendio a un agente de extinción"/>
-                <goal id="finalizar" ds="Se termina una adjudicación una vez el incendio ha sido extinguido en esa zona"/>
-                
+
                 <goal id="subastar" ds="Inicia una subasta del artefacto de extinción, el cuál es único y sólo puede usar cada vez el agente que más lo necesite"/>
                 <goal id="asignar" ds="Asigna el artefacto de extinción a un agente en concreto"/>
                 
                 <goal id="extinguir" ds="Realizar el proceso de extinción en la zona adjudicada una vez se tenga el artefacto"/>
+                            
+                <goal id="finalizar" ds="Se termina una adjudicación una vez el incendio ha sido extinguido en esa zona"/>
+                
             </plan>
         </goal>
 
