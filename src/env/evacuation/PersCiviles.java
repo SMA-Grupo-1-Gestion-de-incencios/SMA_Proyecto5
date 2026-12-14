@@ -33,7 +33,7 @@ public class PersCiviles extends Artifact {
         ObsProperty prop = getObsProperty("civiles");
         int[][] matriz = (int[][]) prop.getValue();
         int tam = matriz.length;
-        if ((i >= 0 & i < tam) & (j >= 0 & j < tam)) {
+        if ((i >= 0 && i < tam) && (j >= 0 && j < tam)) {
             newValueArg.set(matriz[i][j]);
         } else {
             // Lanza el fallo hacia el agente con un mensaje y un término de error
@@ -108,7 +108,7 @@ public class PersCiviles extends Artifact {
         ObsProperty prop = getObsProperty("civiles");
         int[][] matriz = (int[][]) prop.getValue();
         int tam = matriz.length;
-        if ((i1 >= 0 & i1 < tam) & (j1 >= 0 & j1 < tam) & (i2 >= 0 & i2 < tam) & (j2 >= 0 & j2 < tam)) {
+        if ((i1 >= 0 && i1 < tam) && (j1 >= 0 && j1 < tam) && (i2 >= 0 && i2 < tam) && (j2 >= 0 && j2 < tam)) {
             int c = matriz[i1][j1]; // Vemos cuántas personas hay en la 1ª casilla
             matriz[i1][j1] = 0; // Quitamos a esas personas de la casilla
             matriz[i2][j2] += c; // Añadimos los civiles a la 2ª casilla (las movemos)
