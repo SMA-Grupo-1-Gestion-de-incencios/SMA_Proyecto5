@@ -65,12 +65,12 @@ nPersonasEvacuadas(0). //Inicialmente no se ha evacuado a nadie.
 
 +!calcular_perimetro <-
     ?estaEn(X,Y);
-    //fi::get_posIncendioAdy(X,Y, Foco);
-    Foco = [[5,5],[5,4],[4,5],[5,6],[5,3]];
+    fi::get_posIncendioAdy(X,Y, Foco);
+    //Foco = [[5,5],[5,4],[4,5],[5,6],[5,3]];
     .print("La extensión del incendio es: ",Foco);
     -+incendio(Foco);
-    //fi::get_perimetro(Foco, Perimetro);
-    Perimetro = [[5,2],[4,3],[4,4],[3,5],[4,6],[5,7],[6,3],[6,4],[6,5],[6,6]];
+    fi::get_perimetro(Foco, Perimetro);
+    //Perimetro = [[5,2],[4,3],[4,4],[3,5],[4,6],[5,7],[6,3],[6,4],[6,5],[6,6]];
     .print("El perímetro asociado será: ", Perimetro);
     -+perimetro(Perimetro);
     !commitEvacuar.
@@ -88,8 +88,8 @@ nPersonasEvacuadas(0). //Inicialmente no se ha evacuado a nadie.
     ?perimetro(P);
     // Esta función calcula las casillas adyacentes de una lista de celdas, el resultado es
     // otra lista de casillas sin incendio y sin las posiciones de la primera lista.
-    //fi::get_perimetro(P, Seguro);
-    Seguro = [[2,5],[3,3],[3,4],[3,6],[4,2],[4,7],[5,1],[5,8],[6,2],[6,7],[7,3],[7,4],[7,5],[7,6]];
+    fi::get_perimetro(P, Seguro);
+    //Seguro = [[2,5],[3,3],[3,4],[3,6],[4,2],[4,7],[5,1],[5,8],[6,2],[6,7],[7,3],[7,4],[7,5],[7,6]];
     !sacarCiviles(P, Seguro).
 
 // La segunda lista es la zona que rodea a la primera (siendo posiciones de una matriz),
@@ -103,7 +103,19 @@ nPersonasEvacuadas(0). //Inicialmente no se ha evacuado a nadie.
     !sacarCiviles(F,P).
 
 +!asegurar_perimetro <-
-    .print("--- Pendiente de saber cuándo se termina un incendio").
+    .print("...Asegurando el perímetro...").
+    !comprobar_fuego.
+
+// Entendemos que con mirar la posición a evacuar sabremos si el incendio sigue activo
++!comprobar_fuego : zonaAevacuar(X,Y) & fi::consultarIncendio(X,Y, true) <-
+    // Reutilizamos los planes que hemos definido antes
+    !rescatar;
+    !alejar;
+    // Llamada recursiva para crear un bucle
+    !comprobar_fuego.
+// Cuando el incendio finaliza
++!comprobar_fuego : zonaAevacuar(X,Y) & fi::consultarIncendio(X,Y, false) <-
+    .print("Se ha apagado el incendio de la zona (",X,",",Y,")").
 
 
 // --- Misión Comunicación Final ---
