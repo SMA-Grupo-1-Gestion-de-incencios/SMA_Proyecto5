@@ -36,6 +36,25 @@ public class Incendios extends Artifact {
 		}
 	}
 
+	// Devuelve todas las posiciones en las que hay incendios
+	@OPERATION
+	void buscar_incendio(OpFeedbackParam<List<int[]>> newValueArg) {
+		ObsProperty prop = getObsProperty("focos");
+		boolean[][] matriz = (boolean[][]) prop.getValue();
+		int tam = matriz.length;
+
+		List<int[]> resultado = new ArrayList<>();
+
+		for (int i = 0; i < tam; i++) {
+			for (int j = 0; j < tam; j++) {
+				if (matriz[i][j]) {
+					resultado.add(new int[] { i, j });
+				}
+			}
+		}
+		newValueArg.set(resultado);
+	}
+
 	// Dada una posición, devolverá las posiciones adyacentes en las que hay
 	// incendios
 	@OPERATION
