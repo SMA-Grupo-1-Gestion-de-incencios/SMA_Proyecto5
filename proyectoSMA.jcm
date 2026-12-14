@@ -39,6 +39,12 @@ mas proyectoSMA {
   agent david_sub: subastador.asl {
     //focus: w.c1 
   }
+  agent jjap1: supervisor.asl {
+    focus: map::w.mapa
+  }
+  agent jjap2: supervisor.asl {
+    focus: map::w.mapa
+  }
 
   workspace w {
     artifact c1: example.Counter(3)
@@ -53,7 +59,7 @@ mas proyectoSMA {
     group g1 : organizacion {
       // Grupo de detección
       group g2 : detectar {
-        players: bob supervisor, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
+        players: jjap1 supervisor, jjap2 supervisor, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
         responsible-for: esquema_g2
       }
       // Grupo de evacuación
