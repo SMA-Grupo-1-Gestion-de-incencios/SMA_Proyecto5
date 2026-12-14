@@ -148,15 +148,15 @@ public class Incendios extends Artifact {
 		List<int[]> posiciones = resultado.get();
 		
 		for(int[] pos : posiciones)
-			matrix[pos[0]][pos[1]] = false;
+			matriz[pos[0]][pos[1]] = false;
 	}
 
 	@OPERATION
-	void consultarIncendio(int x, int y, OpFeedbackParam<bool> newValueArg){
+	void consultarIncendio(int x, int y, OpFeedbackParam<Boolean> newValueArg){
 		ObsProperty prop = getObsProperty("focos");
 		boolean[][] matriz = (boolean[][]) prop.getValue();
 
-		newValueArg.set(matrix[x][y]);
+		newValueArg.set(matriz[x][y]);
 	}
 
 }
