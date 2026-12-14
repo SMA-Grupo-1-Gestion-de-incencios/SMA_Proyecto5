@@ -133,7 +133,54 @@
 +!finalizar
     <- .print("[Moise - finalizar_evacuacion] Confirmado fin de peligro y cierre de evacuación.").
 
-// PARTE LUCIA - EVACUAR Añadir únicamente los planes de comunicación para el Contract Net de evacuación (cfp / propose / accept-proposal / etc.)
+
+// --- Misión Comunicación para la evacuación ---
+//NOTA PARA RICARDO: esta creencia debes gestionarla tú con la información que tengas. La zona
+// a evacuar es una casilla (formato X e Y) en la que hay un incendio que se desea evacuar.
+// Al final, esta creencia debe ser algo automático. Por ahora lo simulo en el jcm.
+//zonaAevacuar(5,5).
+
++!adjudicar_evacuacion <- 
+    ?zonaAevacuar(X,Y); //Consultamos la creencia que marca la zona a evacuar
+    .random(Id);
+    .print("Comienza la comunicación ",Id," para la evacuación de la zona (", X, ",", Y, ").");
+    //Conocemos los nombres de los agentes a los que se mandará el mensaje
+    .send([evacuadorA, evacuadorB, evacuadorC], tell, cfp(Id, evacuar_zona(X, Y)));
+    .wait(2000); //Tiempo para recibir propuestas (2s)
+    !evaluar_propuestas(Id).
+
++propose(Id, D)[source(Participante)] <-
+    .print(Participante, " aceptó participar.").
+
++refuse(Id)[source(Participante)] <-
+    .print(Participante, " rechazó participar.").
+
++!evaluar_propuestas(Id) <-
+    // Recopilar todas las creencias propose(Id, D) en una lista
+    .findall(prop(D, Agente), propose(Id, D)[source(Agente)], Lista);
+    !seleccionar_ganador(Id, Lista).
+
++!seleccionar_ganador(Id, []) <- .print("Nadie ha participado en la comunicación ", Id).
+
++!seleccionar_ganador(Id, Lista) <-
+    // Ordenar de menor a mayor distancia (min selecciona la primera tupla)
+    .min(Lista, prop(Distancia, Ganador));
+    .print("Ganador para la evacuación ", Id, ": ", Ganador, " por ", Distancia);
+    // Aceptar al ganador
+    ?zonaAevacuar(X,Y); // Volvemos a notificar la zona a evacuar
+    .send(Ganador, tell, accept_proposal(Id, X,Y));
+    // Rechazar al resto de propuestas
+    for ( .member(prop(_, Perdedor), Lista) & Perdedor \== Ganador ) {
+        .send(Perdedor, tell, reject_proposal(Id));
+    }.
+
++inform_result(Id, N, X,Y)[source(Ag)] <-
+    .print(Ag," finalizó la evacuación ",Id,". Personas evacuadas: ",N);
+    -zonaAevacuar(X,Y). //La zona ya ha sido evacuada, limpiamos las creencias
+
++inform_done(Id)[source(Ag)] <-
+    .print(Ag," no trabajó en la evacución ",Id).
+
 
 // PARTE JUANJO - DETECTAR Añadir aquí únicamente los planes receptores para el protocolo de vigilancia. Cuando recibáis un foco, podéis llamar a: !registrar_nuevo_foco(Id, Tipo, Ubicacion, Gravedad).
 
