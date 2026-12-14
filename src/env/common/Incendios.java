@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.LinkedList;
+import jason.NoValueException;
+import jason.asSyntax.*;
 
 public class Incendios extends Artifact {
 
@@ -36,10 +38,38 @@ public class Incendios extends Artifact {
 		}
 	}
 
-	// Dada una posición, devolverá las posiciones adyacentes en las que hay
-	// incendios
+	// Convierte una lista de coordenadas Java en una lista Jason.
+	private ListTerm convertirAListaJason(List<int[]> coordenadas) {
+		ListTerm listaJason = new ListTermImpl();
+		for (int[] coordenada : coordenadas) {
+			ListTerm posicion = new ListTermImpl();
+			posicion.add(new NumberTermImpl(coordenada[0]));
+			posicion.add(new NumberTermImpl(coordenada[1]));
+			listaJason.add(posicion);
+		}
+		return listaJason;
+	}
+
+	// Convierte una lista Jason en una lista de coordenadas Java.
+	private List<int[]> convertirAListaJava(Term termino) {
+		List<int[]> coordenadas = new ArrayList<>();
+		ListTerm lista = (ListTerm) termino;
+		try {
+			for (Term elemento : lista) {
+				ListTerm posicion = (ListTerm) elemento;
+				int x = (int) ((NumberTerm) posicion.get(0)).solve();
+				int y = (int) ((NumberTerm) posicion.get(1)).solve();
+				coordenadas.add(new int[] { x, y });
+			}
+		} catch (NoValueException e) {
+			throw new IllegalArgumentException("Coordenadas no válidas", e);
+		}
+		return coordenadas;
+	}
+
+	// Dada una posición, devolverá las posiciones adyacentes en las que hay incendios
 	@OPERATION
-	void get_posIncendioAdy(int x, int y, OpFeedbackParam<List<int[]>> newValueArg) {
+	void get_posIncendioAdy(int x, int y, OpFeedbackParam<Term> newValueArg) {
 		ObsProperty prop = getObsProperty("focos");
 		boolean[][] matriz = (boolean[][]) prop.getValue();
 		int tam = matriz.length;
@@ -57,8 +87,7 @@ public class Incendios extends Artifact {
 			visitadas[x][y] = true;
 		}
 
-		// Búsqueda en anchura, queremos encontrar todas las casillas conectadas con la
-		// inicial
+		// Búsqueda en anchura, queremos encontrar todas las casillas conectadas con la inicial
 		while (!pendientes.isEmpty()) {
 			int[] actual = pendientes.poll();
 			int cx = actual[0];
@@ -80,13 +109,12 @@ public class Incendios extends Artifact {
 				}
 			}
 		}
-		newValueArg.set(resultado);
+		newValueArg.set(convertirAListaJason(resultado));
 	}
 
-	// Conociendo las posiciones de un incendio, devuelve las posiciones del
-	// perímetro asociado
+	// Conociendo las posiciones de un incendio, devuelve las posiciones del perímetro asociado
 	@OPERATION
-	void get_perimetro(List<int[]> incendio, OpFeedbackParam<List<int[]>> newValueArg) {
+	void get_perimetro(List<int[]> incendio, OpFeedbackParam<Term> newValueArg) {
 		ObsProperty prop = getObsProperty("focos");
 		boolean[][] matriz = (boolean[][]) prop.getValue();
 		int tam = matriz.length;
@@ -131,7 +159,7 @@ public class Incendios extends Artifact {
 				}
 			}
 		}
-		newValueArg.set(resultado);
+		newValueArg.set(convertirAListaJason(resultado));
 	}
 
 	// Extinguir un incendio en una posición dada, se realiza desde
@@ -141,12 +169,12 @@ public class Incendios extends Artifact {
 		ObsProperty prop = getObsProperty("focos");
 		boolean[][] matriz = (boolean[][]) prop.getValue();
 
-		OpFeedbackParam<List<int[]>> resultado = new OpFeedbackParam<>();
+		OpFeedbackParam<Term> resultado = new OpFeedbackParam<>();
 
 		get_posIncendioAdy(x, y, resultado);
 
-		List<int[]> posiciones = resultado.get();
-		
+		List<int[]> posiciones = convertirAListaJava(resultado.get());
+
 		for(int[] pos : posiciones)
 			matriz[pos[0]][pos[1]] = false;
 	}
