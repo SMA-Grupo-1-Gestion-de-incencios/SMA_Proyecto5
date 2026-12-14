@@ -82,7 +82,16 @@
         <ObjectProperty IRI="#vigila"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#zonaAevacuar"/>
+    </Declaration>
+    <Declaration>
         <DataProperty IRI="#diametroMetros"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#disponible"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#elegidoPara"/>
     </Declaration>
     <Declaration>
         <DataProperty IRI="#grados"/>
@@ -95,6 +104,9 @@
     </Declaration>
     <Declaration>
         <DataProperty IRI="#nAgente"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#nPersonasEvacuadas"/>
     </Declaration>
     <Declaration>
         <DataProperty IRI="#tamañoMapa"/>
@@ -326,6 +338,11 @@
         <NamedIndividual IRI="#FocoIncendio"/>
     </ObjectPropertyAssertion>
     <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#zonaAevacuar"/>
+        <NamedIndividual IRI="#LCP"/>
+        <NamedIndividual IRI="#Rural2"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
         <ObjectProperty IRI="#estaCompuestoPor"/>
         <NamedIndividual IRI="#MapaProvincia"/>
         <NamedIndividual IRI="#Rural1"/>
@@ -366,6 +383,11 @@
         <NamedIndividual IRI="#LCP"/>
     </ObjectPropertyAssertion>
     <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#zonaAevacuar"/>
+        <NamedIndividual IRI="#RDVM"/>
+        <NamedIndividual IRI="#Rural2"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
         <ObjectProperty IRI="#estaEn"/>
         <NamedIndividual IRI="#Termometro"/>
         <NamedIndividual IRI="#Rural2"/>
@@ -386,9 +408,24 @@
         <Literal>Juan José Arzola Piñas</Literal>
     </DataPropertyAssertion>
     <DataPropertyAssertion>
+        <DataProperty IRI="#disponible"/>
+        <NamedIndividual IRI="#LCP"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#elegidoPara"/>
+        <NamedIndividual IRI="#LCP"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">0.123456</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
         <DataProperty IRI="#nAgente"/>
         <NamedIndividual IRI="#LCP"/>
         <Literal>Lucía Cebrián Pérez</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nPersonasEvacuadas"/>
+        <NamedIndividual IRI="#LCP"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#int">15</Literal>
     </DataPropertyAssertion>
     <DataPropertyAssertion>
         <DataProperty IRI="#tamañoMapa"/>
@@ -465,8 +502,20 @@
         <Class IRI="#CoordinadorEvacuacion"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#rodeadoPor"/>
+        <Class IRI="#Incendio"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#vigila"/>
         <Class IRI="#Rol"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#zonaAevacuar"/>
+        <Class IRI="#CoordinadorEmergencias"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#zonaAevacuar"/>
+        <Class IRI="#CoordinadorEvacuacion"/>
     </ObjectPropertyDomain>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#asegura"/>
@@ -493,12 +542,28 @@
         <Class IRI="#PersonaCivil"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
+        <ObjectProperty IRI="#rodeadoPor"/>
+        <Class IRI="#Perimetro"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
         <ObjectProperty IRI="#vigila"/>
         <Class IRI="#Mapa"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#zonaAevacuar"/>
+        <Class IRI="#Casilla"/>
     </ObjectPropertyRange>
     <DataPropertyDomain>
         <DataProperty IRI="#diametroMetros"/>
         <Class IRI="#Incendio"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#disponible"/>
+        <Class IRI="#CoordinadorEvacuacion"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#elegidoPara"/>
+        <Class IRI="#CoordinadorEvacuacion"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
         <DataProperty IRI="#grados"/>
@@ -517,6 +582,10 @@
         <Class IRI="#Rol"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
+        <DataProperty IRI="#nPersonasEvacuadas"/>
+        <Class IRI="#CoordinadorEvacuacion"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
         <DataProperty IRI="#tamañoMapa"/>
         <Class IRI="#Mapa"/>
     </DataPropertyDomain>
@@ -526,6 +595,14 @@
     </DataPropertyDomain>
     <DataPropertyRange>
         <DataProperty IRI="#diametroMetros"/>
+        <Datatype abbreviatedIRI="xsd:float"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#disponible"/>
+        <Datatype abbreviatedIRI="xsd:boolean"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#elegidoPara"/>
         <Datatype abbreviatedIRI="xsd:float"/>
     </DataPropertyRange>
     <DataPropertyRange>
@@ -543,6 +620,10 @@
     <DataPropertyRange>
         <DataProperty IRI="#nAgente"/>
         <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#nPersonasEvacuadas"/>
+        <Datatype abbreviatedIRI="xsd:int"/>
     </DataPropertyRange>
     <DataPropertyRange>
         <DataProperty IRI="#tamañoMapa"/>
