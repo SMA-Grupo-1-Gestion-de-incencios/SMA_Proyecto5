@@ -45,6 +45,7 @@ mas proyectoSMA {
     artifact mapa: common.Mapa(10) //Tamaño fijo de 10x10
     artifact civiles: evacuation.PersCiviles(10)
     artifact centro_emergencias: common.emergencias.CentroDeEmergencias
+    //artifact focos: common.Incendios(10)
   }
 
   
