@@ -40,6 +40,14 @@ mas proyectoSMA {
     //focus: w.c1 
   }
 
+  agent juanjo1: supervisor.asl {
+    focus: map::w.mapa
+  }
+
+  agent juanjo2: supervisor.asl {
+    focus: map::w.mapa
+  }
+
   workspace w {
     artifact c1: example.Counter(3)
     artifact mapa: common.Mapa(10) //Tamaño fijo de 10x10
@@ -53,7 +61,7 @@ mas proyectoSMA {
     group g1 : organizacion {
       // Grupo de detección
       group g2 : detectar {
-        players: bob supervisor, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
+        players: juanjo1 supervisor,juanjo2 supervisor, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
         responsible-for: esquema_g2
       }
       // Grupo de evacuación
