@@ -40,11 +40,11 @@ mas proyectoSMA {
     //focus: w.c1 
   }
 
-  agent juanjo1: supervisor.asl {
+  agent jjap1: supervisor.asl {
     focus: map::w.mapa
   }
 
-  agent juanjo2: supervisor.asl {
+  agent jjap2: supervisor.asl {
     focus: map::w.mapa
   }
 
@@ -61,7 +61,7 @@ mas proyectoSMA {
     group g1 : organizacion {
       // Grupo de detección
       group g2 : detectar {
-        players: juanjo1 supervisor,juanjo2 supervisor, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
+        players: jjap1 supervisor, jjap2 supervisor, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
         responsible-for: esquema_g2
       }
       // Grupo de evacuación
