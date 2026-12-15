@@ -33,10 +33,8 @@
         !iniciar_suscripcion(Jefe,alertas_emergencia);
        }.
         //Así busco y hago focus a mi artefacto cuando exista en el workspace
-+!conectar_centro_emergencias 
-    <- lookupArtifact("centro_emergencias", ArtefactoId);
-        focus(ArtefactoId);
-        +artefacto_centro(ArtefactoId);
++!conectar_centro_emergencias : focused(_, centro_emergencias, ArtefactoId)
+    <- +artefacto_centro(ArtefactoId);
         .print("Conectado al artefacto CentroDeEmergencias.").
 
         //Evita que el agente falle en caso de no estar creado en el .jcm
@@ -92,7 +90,7 @@
 +cancel(subscribe(TipoAlerta))[source(Agente)] : suscriptor(Agente, TipoAlerta)
     <- -suscriptor(Agente, TipoAlerta);
         .send(Agente, tell, inform_done(cancel(subscribe(TipoAlerta))));
-        .print("[FIPA-Subscribe] Subscripción de ", Ag, " cancelada correctamente.").
+        .print("[FIPA-Subscribe] Subscripción de ", Agente, " cancelada correctamente.").
 
 /* --- Registro interno y reacción a propiedades observables del artefacto --- */
 +!registrar_nuevo_foco(Id, Tipo, Ubicacion, Gravedad) : artefacto_centro(ArtefactoId)
@@ -101,7 +99,7 @@
     !notificar_suscriptores(incendio(Id, Tipo, Ubicacion, Gravedad)).
 
 +foco_prioritario(Id, Gravedad)
-    <- .print(">>> [CentroDeEmergencias] Foto prioritario actualizado: ", Id, " (Gravedad: ", Gravedad, ")").
+    <- .print(">>> [CentroDeEmergencias] Foco prioritario actualizado: ", Id, " (Gravedad: ", Gravedad, ")").
 
 /* --- Metas de Moise (org.xml) --- */
 // --- Grupo Detectar; Esquema detectarIncendio; Mision planear_contencion;
@@ -131,6 +129,11 @@
     !notificar_suscriptores(cierre_emergencia(Id)).
 
 +!finalizar
+    <- .print("[Moise - finalizar] Cierre de adjudicación de extinción completado.").
+
++!adjudicar_evacuacion 
+    <- .print("[Moise - adjudicar_evacuacion] En espera de coordinar evacuación.").
++!finalizar_evacuacion 
     <- .print("[Moise - finalizar_evacuacion] Confirmado fin de peligro y cierre de evacuación.").
 
 
@@ -183,8 +186,40 @@
 
 
 // PARTE JUANJO - DETECTAR Añadir aquí únicamente los planes receptores para el protocolo de vigilancia. Cuando recibáis un foco, podéis llamar a: !registrar_nuevo_foco(Id, Tipo, Ubicacion, Gravedad).
++proxy_incendio(X, Y, Temp, Viento, Lluvia)[source(Supervisor)]
+   : .my_name(emergenciaA) & artefacto_centro(ArtId) & not foco_gestionado(X, Y)
+   <- +foco_gestionado(X, Y);
+      .print("[FIPA-Brokering] Recibido aviso de ", Supervisor, " en (", X, ",", Y, ") | T:", Temp, " V:", Viento, " L:", Lluvia);
+      .send(Supervisor, tell, agree_brokering(X, Y));
+      Gravedad = math.min(10, math.max(1, math.floor((Temp + Viento - Lluvia) / 4)));
+      .concat("foco_", X, "_", Y, IdFoco);
+      .concat("(", X, ",", Y, ")", Ubicacion);
+      !registrar_nuevo_foco(IdFoco, "rural", Ubicacion, Gravedad);
+      !adjudicar_zona_extincion(X, Y);
+      .send(Supervisor, tell, inform_brokering_ok(X, Y)).
+
++proxy_incendio(X, Y, _, _, _)[source(Supervisor)]
+   : .my_name(emergenciaA) & foco_gestionado(X, Y)
+   <- .print("[FIPA-Brokering] Foco (", X, ",", Y, ") ya en gestión. Rechazando duplicado de ", Supervisor);
+      .send(Supervisor, tell, refuse_brokering(X, Y, "foco_ya_gestionado")).
+
 
 // PARTE SERGIO - EXTINGUIR Añadir aquí únicamente los planes de comunicación entre coorEmergencias y coorExtincion.
+// Adjudicar una casilla (X, Y) a un agente de extinción libre
++!adjudicar_zona_extincion(X, Y) : artefacto_centro(ArtId)
+    <- adjudicarAgente(X, Y, Agente)[artifact_id(ArtId)];
+       if (Agente \== "NINGUNO") {
+           .print("[Extinción] Enviando adjudicacion(", X, ",", Y, ") a ", Agente);
+           .send(Agente, tell, adjudicacion(X, Y));
+       } else {
+           .print("[Extinción] No hay agentes libres para (", X, ",", Y, ").");
+       }.
+
+// Recibir aviso de extinción completada, liberar al agente y enviarle 'finalizar'
++extinguido[source(Agente)] : artefacto_centro(ArtId)
+    <- .print("[Extinción] ", Agente, " informa de incendio extinguido. Enviando 'finalizar'.");
+       liberarAgente(Agente)[artifact_id(ArtId)];
+       .send(Agente, tell, finalizar).
 
 
 { include("$jacamo/templates/common-cartago.asl") }

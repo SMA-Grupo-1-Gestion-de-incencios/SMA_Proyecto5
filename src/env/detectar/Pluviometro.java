@@ -56,7 +56,6 @@ public class Pluviometro extends Artifact {
             for(int i = 0; i < tam; i++){
                 for(int j = 0; j < tam; j++){
                     // De forma aleatoria se decide dónde y cuánta lluvia hay en cada casilla y se hará cada 12 segundos
-                    await_time(12000); // Espera de 12 segundos
                     if(rand.nextBoolean()){ // Si va a haber lluvia,...
                         // ...inicialmente habrá entre 1 y 9 mm de lluvia.
                         matriz[i][j] = rand.nextInt(1, 10);
@@ -65,14 +64,10 @@ public class Pluviometro extends Artifact {
                     }
                 }
             }
-                
             prop.updateValue((Object) matriz);
-            // Se espera un tiempo antes de actualizar nuevamente
-            try {
-                Thread.sleep(5000); // Espera de 5 segundos
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+            await_time(12000); // Espera de 12 segundos
         }
     }
+
+
 }

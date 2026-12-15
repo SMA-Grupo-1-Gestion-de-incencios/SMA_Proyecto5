@@ -54,19 +54,12 @@ public class Termometro extends Artifact{
         while(activo){
             for(int i=0; i<tam; i++){
                 for(int j = 0; j<tam; j++){
-                    await_time(12000);
                     //Pongo una temperatura entre 1 y 30 grados en una posicion aleatoria
                     matriz[i][j] = rand.nextInt(1,30);
                 }
             }
-        }
-
-        prop.updateValue((Object) matriz);
-        // Se espera un tiempo antes de actualizar nuevamente
-        try {
-            Thread.sleep(5000); // Espera de 5 segundos
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+            prop.updateValue((Object) matriz);
+            await_time(12000);
         }
     }
 }
