@@ -55,6 +55,12 @@ mas proyectoSMA {
     focus: w.valorMaterial
     focus: w.recursoExtincion
   }
+  agent jjap1: supervisor.asl {
+    focus: map::w.mapa
+  }
+  agent jjap2: supervisor.asl {
+    focus: map::w.mapa
+  }
 
   agent jjap1: supervisor.asl {
     focus: map::w.mapa
