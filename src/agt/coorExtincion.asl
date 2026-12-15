@@ -110,6 +110,8 @@ subasta(false).
 
     .send(CoorEmergencias, tell, extinguido).
 
++!extinguir : true <-
+    .print("[Moise - extinguir] Operativo para la extinción de incendios.").
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }
