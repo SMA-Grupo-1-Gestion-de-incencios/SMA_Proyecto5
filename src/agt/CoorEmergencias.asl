@@ -222,7 +222,7 @@
 // Recibir aviso de extinción completada, liberar al agente y enviarle 'finalizar'
 +extinguido[source(Agente)] : artefacto_centro(ArtId)
     <- .print("[Extinción] ", Agente, " informa de incendio extinguido. Enviando 'finalizar'.");
-       liberarAgente(Agente)[artifact_id(ArtId)];
+       liberaAgente(Agente)[artifact_id(ArtId)];
        .send(Agente, tell, finalizar).
 
 
