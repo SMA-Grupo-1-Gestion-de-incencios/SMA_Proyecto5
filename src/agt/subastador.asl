@@ -55,16 +55,16 @@ bajada(5).
 
 +!subasta : not subasta_activa.
 
-
 +!enlazar_artefactos_extincion : true <-
-    lookupArtifact("valorMaterial", IdValor);
-    lookupArtifact("mapa", IdMapa);
+    joinWorkspace("/main/w", _);
+
+    ?focused(_, valorMaterial, IdValor);
+    ?focused(_, mapa, IdMapa);
     linkArtifacts(IdValor, "mapa", IdMapa);
 
-    lookupArtifact("recursoExtincion", IdRecurso);
-    lookupArtifact("focos", IdFocos);
+    ?focused(_, recursoExtincion, IdRecurso);
+    ?focused(_, focos, IdFocos);
     linkArtifacts(IdRecurso, "focos", IdFocos).
-
 
 +!bajar : subasta_activa & coste(P)
           & bajada(S) & min_coste(M) <-
@@ -87,6 +87,9 @@ bajada(5).
 
     +ganador(Agente);
 
+    ?focused(_, recursoExtincion, IdRecurso);
+    asignar(Agente)[artifact_id(IdRecurso)];
+
     .send(Agente, tell, asignar);
     .broadcast(tell, termina);
 
@@ -101,6 +104,11 @@ bajada(5).
 +!subastar : true <-
     .print("[Moise - subastar] Subastador operativo y gestionando rondas de extinción.").
 
++!asignar : true <-
+    .print("[Moise - asignar] Asignación del recurso de extinción gestionada mediante subasta.").
+    
++!extinguir : true <-
+    .print("[Moise - extinguir] Operativo para la extinción de incendios.").
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }

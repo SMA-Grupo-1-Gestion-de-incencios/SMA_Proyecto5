@@ -24,22 +24,23 @@ subasta(false).
 
 /* Protocolos */
 +adjudicacion(X,Y)[source(CoorEmergencias)] : adjudicado(false)
-// Se me ha adjudicado la casilla (x,y) porque tiene un incendio
 <-
     -+adjudicado(true);
-    lookupArtifact("ValorMaterial", Id);
+    ?focused(_, valorMaterial, Id);
     get_valor(X,Y, Valor)[artifact_id(Id)];
     +miValor(Valor).
 
-
 +subastar[source(Subastador)] 
     : adjudicado(true)
-//Empieza una subasta
 <-
     -+subasta(true);
     +subastador(Subastador);
     -subastar[source(Subastador)].
 
++subastar[source(Subastador)]
+    : adjudicado(false)
+<-
+    -subastar[source(Subastador)].
 
 +valorSubasta(V)[source(Subastador)]
 // Actualmente, el valor de la subasta es v
@@ -66,16 +67,16 @@ subasta(false).
     -asignar[source(Subastador)];
     !extinguirIncendio.
 
-
 +termina[source(Subastador)]
     : subastador(Subastador)
-// Se termina la subasta porque alguien ha recibido el artefacto
 <-
     -+subasta(false);
     -subastador(Subastador);
     -termina[source(Subastador)].
 
-
++termina[source(Subastador)]
+<-
+    -termina[source(Subastador)].
 
 
 
@@ -100,16 +101,14 @@ subasta(false).
 +!extinguirIncendio 
     : adjudicado(true) & adjudicacion(X,Y)[source(CoorEmergencias)] & artefacto(true)
 <- 
-   .print("Como gané la subasta, puedo usar el artefacto de extincion");
-   
-    lookupArtifact("recursoExtincion", Id);
-
+    .print("Como gané la subasta, puedo usar el artefacto de extincion");
+    ?focused(_, recursoExtincion, Id);
     extinguir(X, Y)[artifact_id(Id)];
-
     -+artefacto(false);
-
     .send(CoorEmergencias, tell, extinguido).
 
++!extinguir : true <-
+    .print("[Moise - extinguir] Operativo para la extinción de incendios.").
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }

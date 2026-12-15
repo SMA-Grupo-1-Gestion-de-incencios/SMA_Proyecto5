@@ -111,6 +111,7 @@ nPersonasEvacuadas(0). //Inicialmente no se ha evacuado a nadie.
 // Entendemos que con mirar la posición a evacuar sabremos si el incendio sigue activo
 +!comprobar_fuego(true) <-
     // Reutilizamos los planes que hemos definido antes
+    .wait(2000); //Tiempo para evacuar a los civiles
     !rescatar;
     !alejar;
     // Llamada recursiva para crear un bucle

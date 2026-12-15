@@ -49,6 +49,7 @@ public class CentroDeEmergencias extends Artifact {
         recalcularEstadoGlobal();
     }
 
+    @OPERATION
     void actualizarEstado(String id, String nuevoEstado){
         Incidente inc = registroIncidentes.get(id);
         if (inc != null){
