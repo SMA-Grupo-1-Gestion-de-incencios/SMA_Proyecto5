@@ -108,7 +108,7 @@ subasta(false).
 
     -+artefacto(false);
 
-    .send(CoorEmergencia, tell, extinguido).
+    .send(CoorEmergencias, tell, extinguido).
 
 
 { include("$jacamo/templates/common-cartago.asl") }
