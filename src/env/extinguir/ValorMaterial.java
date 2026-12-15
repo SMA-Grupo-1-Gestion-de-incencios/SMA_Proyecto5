@@ -1,6 +1,6 @@
 // CArtAgO artifact code for project proyectoSMA
 
-package common;
+package extinguir;
 
 import cartago.*;
 import java.util.Random;
@@ -15,7 +15,7 @@ public class ValorMaterial extends Artifact {
     void init() {
         // El enlace con 'mapa' se realiza tras crear el artefacto
     }
-    
+
 
     // Generar el mapa de valores materiales. Cada casilla vale
     // un valor aleatorio, pero si es urbana, se multiplica por 3.
