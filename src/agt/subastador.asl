@@ -25,6 +25,7 @@ bajada(5).
 
 +!start <-
     .print("Subastador iniciado");
+    !enlazar_artefactos_extincion;
     !cicloSubastas.
 
 
@@ -53,6 +54,16 @@ bajada(5).
 
 
 +!subasta : not subasta_activa.
+
+
++!enlazar_artefactos_extincion : true <-
+    lookupArtifact("valorMaterial", IdValor);
+    lookupArtifact("mapa", IdMapa);
+    linkArtifacts(IdValor, "mapa", IdMapa);
+
+    lookupArtifact("recursoExtincion", IdRecurso);
+    lookupArtifact("focos", IdFocos);
+    linkArtifacts(IdRecurso, "focos", IdFocos).
 
 
 +!bajar : subasta_activa & coste(P)
@@ -85,6 +96,10 @@ bajada(5).
 // Ignorar pujas cuando no hay una subasta activa
 +pujar[source(Agente)] : not subasta_activa <-
     -pujar[source(Agente)].
+
+
++!subastar : true <-
+    .print("[Moise - subastar] Subastador operativo y gestionando rondas de extinción.").
 
 
 { include("$jacamo/templates/common-cartago.asl") }
