@@ -103,18 +103,21 @@ nPersonasEvacuadas(0). //Inicialmente no se ha evacuado a nadie.
     !sacarCiviles(F,P).
 
 +!asegurar_perimetro <-
-    .print("...Asegurando el perímetro...").
-    !comprobar_fuego.
+    .print("...Asegurando el perímetro...");
+    ?zonaAevacuar(X,Y);
+    fi::consultarIncendio(X,Y, Apagado);
+    !comprobar_fuego(Apagado).
 
 // Entendemos que con mirar la posición a evacuar sabremos si el incendio sigue activo
-+!comprobar_fuego : zonaAevacuar(X,Y) & fi::consultarIncendio(X,Y, true) <-
++!comprobar_fuego(true) <-
     // Reutilizamos los planes que hemos definido antes
     !rescatar;
     !alejar;
     // Llamada recursiva para crear un bucle
-    !comprobar_fuego.
-// Cuando el incendio finaliza
-+!comprobar_fuego : zonaAevacuar(X,Y) & fi::consultarIncendio(X,Y, false) <-
+    ?zonaAevacuar(X,Y);
+    fi::consultarIncendio(X,Y, Apagado);
+    !comprobar_fuego(Apagado).
++!comprobar_fuego(false) <- // Cuando el incendio finaliza
     .print("Se ha apagado el incendio de la zona (",X,",",Y,")").
 
 
