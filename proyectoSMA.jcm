@@ -16,17 +16,27 @@ mas proyectoSMA {
 
   agent emergenciaA: coorEmergencias.asl {
     focus: map::w.mapa
+    focus: w.centro_emergencias
+    //focus: w.focos por si mas adelante quiero que mire en Incendios.java
   }
   agent emergenciaB: coorEmergencias.asl {
     focus: map::w.mapa
+    focus: w.centro_emergencias
   }
 
-  agent alice: coorEmergencias.asl {
+  agent emergenciaC: coorEmergencias.asl {
     focus: map::w.mapa
+    focus: w.centro_emergencias
   }
   
-  agent carol: coorEvacuacion.asl {
-    focus: map::w.mapa
+  agent evacuadorA: coorEvacuacion.asl {
+    focus: map::w.mapa, pc::civiles, fi::focos
+  }
+  agent evacuadorB: coorEvacuacion.asl {
+    focus: map::w.mapa, pc::civiles, fi::focos
+  }
+  agent evacuadorC: coorEvacuacion.asl {
+    focus: map::w.mapa, pc::civiles, fi::focos
   }
 
   agent david: coorExtincion.asl {
@@ -34,14 +44,34 @@ mas proyectoSMA {
   }
 
   agent david_sub: subastador.asl {
-    //focus: w.c1 
+    focus: w.c1 
+  }
+
+  agent jjap1: supervisor.asl {
+    focus: map::w.mapa
+    focus: w.focos
+    focus: w.pluviometro
+    focus: w.termometro
+    focus: w.veleta
+  }
+
+  agent jjap2: supervisor.asl {
+    focus: map::w.mapa
+    focus: w.focos
+    focus: w.pluviometro
+    focus: w.termometro
+    focus: w.veleta
   }
 
   workspace w {
     artifact c1: example.Counter(3)
     artifact mapa: common.Mapa(10) //Tamaño fijo de 10x10
     artifact civiles: evacuation.PersCiviles(10)
-    // artifact centro_emergencias: emergencias.CentroDeEmergencias
+    artifact centro_emergencias: common.emergencias.CentroDeEmergencias
+    artifact focos: common.Incendios(10)
+    artifact pluviometro: detectar.Pluviometro(10)
+    artifact termometro: detectar.Termometro(10)
+    artifact veleta: detectar.Veleta(10)
   }
 
   
@@ -49,17 +79,17 @@ mas proyectoSMA {
     group g1 : organizacion {
       // Grupo de detección
       group g2 : detectar {
-        players: bob supervisor, alice coorEmergencias
+        players: jjap1 supervisor, jjap2 supervisor, emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias
         responsible-for: esquema_g2
       }
       // Grupo de evacuación
       group g3 : evacuar {
-        players: alice coorEmergencias, carol coorEvacuacion
+        players: emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias, evacuadorA coorEvacuacion, evacuadorB coorEvacuacion, evacuadorC coorEvacuacion
         responsible-for: esquema_g3
       }
       // Grupo de extinción
       group g4 : extinguir {
-        players: alice coorEmergencias, david coorExtincion, david_sub subastador
+        players: emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias, david coorExtincion, david_sub subastador
         responsible-for: esquema_g4
       }
     }

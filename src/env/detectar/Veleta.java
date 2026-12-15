@@ -54,7 +54,6 @@ public class Veleta extends Artifact {
             for(int i = 0; i < tam; i++){
                 for(int j = 0; j < tam; j++){
                     // De forma aleatoria se decide dónde y cuánto viento hay en cada casilla y se hará cada 12 segundos
-                    await_time(12000); // Espera de 12 segundos
                     if(rand.nextBoolean()){ // Si va a haber viento,...
                         // ...inicialmente habrá entre 1 y 9 km/h de viento.
                         matriz[i][j] = rand.nextInt(1, 10);
@@ -64,7 +63,8 @@ public class Veleta extends Artifact {
                     }
                 }
             }
-            defineObsProperty("viento", (Object) matriz);
+            prop.updateValue((Object) matriz);
+            await_time(12000); // Espera de 12 segundos
         }
     }
 }

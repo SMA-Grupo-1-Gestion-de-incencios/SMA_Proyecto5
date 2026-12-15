@@ -25,6 +25,7 @@ public class Mapa extends Artifact {
 
 	// Método para obtener el tamaño del mapa
 	@OPERATION
+	@LINK
 	void get_tamano(OpFeedbackParam<Integer> newValueArg) {
 		ObsProperty prop = getObsProperty("mapa");
 		String[][] matriz = (String[][]) prop.getValue();
@@ -34,6 +35,7 @@ public class Mapa extends Artifact {
 
 	// Método para decubrir el tipo de casilla de una determinada posición
 	@OPERATION
+	@LINK
 	void get_tipo_casilla(int i, int j, OpFeedbackParam<String> newValueArg) {
 		ObsProperty prop = getObsProperty("mapa");
 		String[][] matriz = (String[][]) prop.getValue();
