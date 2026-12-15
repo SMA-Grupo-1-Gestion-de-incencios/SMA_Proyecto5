@@ -30,10 +30,11 @@ public class CentroDeEmergencias extends Artifact {
     void init(){
         registroIncidentes = new HashMap<>();
         agentesExtincion = new LinkedHashMap<>();
-        agentesExtincion.put("david","LIBRE");
+        agentesExtincion.put("extincionB","LIBRE");
+        agentesExtincion.put("extincionC","LIBRE");
         defineObsProperty("total_activos", 0);
         defineObsProperty("foco_prioritario", "ninguno", 0);
-        defineObsProperty("extincion_libres", 1);
+        defineObsProperty("extincion_libres", 2);
 
         log("Artefacto CentroDeEmergencias incializado correctamente");
     }
@@ -143,10 +144,5 @@ public class CentroDeEmergencias extends Artifact {
         }
         updateObsProperty("extincion_libres", libres);
     }
-
-
-
-    
-    
 
 }

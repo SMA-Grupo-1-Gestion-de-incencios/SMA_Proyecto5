@@ -36,15 +36,23 @@ mas proyectoSMA {
     focus: map::w.mapa, pc::w.civiles, fi::w.focos
   }
   agent evacuadorC: coorEvacuacion.asl {
-    focus: map::w.mapa, pc::civiles, fi::focos
+    focus: map::w.mapa, pc::w.civiles, fi::w.focos
   }
 
-  agent david: coorExtincion.asl {
+  agent extincionB: coorExtincion.asl {
     focus: map::w.mapa
+    focus: w.valorMaterial
+    focus: w.recursoExtincion
   }
-
-  agent david_sub: subastador.asl {
-    focus: w.c1 
+  agent extincionC: coorExtincion.asl {
+    focus: map::w.mapa
+    focus: w.valorMaterial
+    focus: w.recursoExtincion
+  }
+  agent extincionA: subastador.asl {
+    focus: map::w.mapa
+    focus: w.valorMaterial
+    focus: w.recursoExtincion
   }
 
   agent jjap1: supervisor.asl {
@@ -72,6 +80,8 @@ mas proyectoSMA {
     artifact pluviometro: detectar.Pluviometro(10)
     artifact termometro: detectar.Termometro(10)
     artifact veleta: detectar.Veleta(10)
+    artifact valorMaterial: extinguir.ValorMaterial
+    artifact recursoExtincion: extinguir.RecursoExtincion
   }
 
   
@@ -89,7 +99,7 @@ mas proyectoSMA {
       }
       // Grupo de extinción
       group g4 : extinguir {
-        players: emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias, david coorExtincion, david_sub subastador
+        players: emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias, extincionA subastador, extincionB coorExtincion, extincionC coorExtincion
         responsible-for: esquema_g4
       }
     }
