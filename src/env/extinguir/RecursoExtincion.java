@@ -14,6 +14,7 @@ public class RecursoExtincion extends Artifact {
 		agente = agenteA;
 	}
 
+
 	// Método para intentar extinguir su incendio, sólo el agente que ganó podrá usarlo
 	@OPERATION
 	void extinguir(int x, int y) {
