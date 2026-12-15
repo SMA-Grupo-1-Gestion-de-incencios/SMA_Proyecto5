@@ -30,10 +30,10 @@ mas proyectoSMA {
   }
   
   agent evacuadorA: coorEvacuacion.asl {
-    focus: map::w.mapa, pc::civiles, fi::focos
+    focus: map::w.mapa, pc::w.civiles, fi::w.focos
   }
   agent evacuadorB: coorEvacuacion.asl {
-    focus: map::w.mapa, pc::civiles, fi::focos
+    focus: map::w.mapa, pc::w.civiles, fi::w.focos
   }
   agent evacuadorC: coorEvacuacion.asl {
     focus: map::w.mapa, pc::civiles, fi::focos

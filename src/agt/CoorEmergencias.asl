@@ -73,9 +73,15 @@
     }.
 
 // --- INICIADOR RECEPCIÓN DE NOTIFICACIONES DEL COOR JEFE ---
-+inform(alertas_emergencia, incendio(Id, Tipo, Ubicacion, Gravedad))[source(Jefe)]
++inform(alertas_emergencia, incendio(Id, Tipo, Ubicacion, Gravedad, X, Y))[source(Jefe)]
     <- +incendio(Id, Tipo, Ubicacion, Gravedad);
-        .print("[FIPA-Subscribe] Recibido 'inform' de ", Jefe, ": Foco ", Id, " (", Tipo, ") en ", Ubicacion, " [Gravedad: ", Gravedad, "]").
+        .print("[FIPA-Subscribe] Recibido 'inform' de ", Jefe, ": Foco ", Id, " (", Tipo, ") en ", Ubicacion, " [Gravedad: ", Gravedad, "]");
+        if (.my_name(emergenciaB)){
+            +zonaAevacuar(X,Y);
+        }
+        if (.my_name(emergenciaC)){
+            !adjudicar_zona_extincion(X, Y);
+        }.
 
 +inform(alertas_emergencia, cierre_emergencia(Id))[source(Jefe)]
     <- -incendio(Id, _, _, _);
@@ -93,10 +99,10 @@
         .print("[FIPA-Subscribe] Subscripción de ", Agente, " cancelada correctamente.").
 
 /* --- Registro interno y reacción a propiedades observables del artefacto --- */
-+!registrar_nuevo_foco(Id, Tipo, Ubicacion, Gravedad) : artefacto_centro(ArtefactoId)
++!registrar_nuevo_foco(Id, Tipo, Ubicacion, Gravedad, X, Y) : artefacto_centro(ArtefactoId)
     <- +incendio(Id, Tipo, Ubicacion, Gravedad);
     registrarIncidente(Id, Tipo, Ubicacion, Gravedad)[artifact_id(ArtefactoId)];
-    !notificar_suscriptores(incendio(Id, Tipo, Ubicacion, Gravedad)).
+    !notificar_suscriptores(incendio(Id, Tipo, Ubicacion, Gravedad, X, Y)).
 
 +foco_prioritario(Id, Gravedad)
     <- .print(">>> [CentroDeEmergencias] Foco prioritario actualizado: ", Id, " (Gravedad: ", Gravedad, ")").
@@ -104,8 +110,8 @@
 /* --- Metas de Moise (org.xml) --- */
 // --- Grupo Detectar; Esquema detectarIncendio; Mision planear_contencion;
 +!avisar : incendio(Id, Tipo, Ubicacion, Gravedad)
-    <- .print("[Moise - avisar] Emitiendo aviso estructurado del foco ", Id, " en ", Ubicacion);
-    !notificar_suscriptores(incendio(Id, Tipo, Ubicacion, Gravedad)).
+    <- .print("[Moise - avisar] Emitiendo aviso estructurado del foco ", Id, " en ", Ubicacion).
+    //!notificar_suscriptores(incendio(Id, Tipo, Ubicacion, Gravedad)).
 
 +!avisar
     <- .print("[Moise - avisar] Sin focos registrado aún; en espera de alertas.").
@@ -136,16 +142,21 @@
 //NOTA PARA RICARDO: esta creencia debes gestionarla tú con la información que tengas. La zona
 // a evacuar es una casilla (formato X e Y) en la que hay un incendio que se desea evacuar.
 // Al final, esta creencia debe ser algo almacenado en otro momento, no creado a mano.
-zonaAevacuar(5,5).
 
-+!adjudicar_evacuacion <- 
-    ?zonaAevacuar(X,Y); //Consultamos la creencia que marca la zona a evacuar
-    .random(Id);
++!adjudicar_evacuacion : .my_name(emergenciaB) & zonaAevacuar(X,Y)
+    <- .random(Id);
     .print("Comienza la comunicación ",Id," para la evacuación de la zona (", X, ",", Y, ").");
     //Conocemos los nombres de los agentes a los que se mandará el mensaje
     .send([evacuadorA, evacuadorB, evacuadorC], tell, cfp(Id, evacuar_zona(X, Y)));
     .wait(2000); //Tiempo para recibir propuestas (2s)
-    !evaluar_propuestas(Id).
+    !evaluar_propuestas(Id, X, Y).
+
++!adjudicar_evacuacion : .my_name(emergenciaB) & not zonaAevacuar(_,_)
+    <- .wait(2000); //Tiempo para recibir propuestas (2s)
+    !adjudicar_evacuacion.
+
++!adjudicar_evacuacion : not .my_name(emergenciaB)
+    <- .print("[Moise - adjudicar_evacuacion]. No soy el coordinador de la evacuación. Ignorando la meta adjudicar_evacuacion.").
 
 +propose(Id, D)[source(Participante)] <-
     .print(Participante, " aceptó participar.").
@@ -153,19 +164,18 @@ zonaAevacuar(5,5).
 +refuse(Id)[source(Participante)] <-
     .print(Participante, " rechazó participar.").
 
-+!evaluar_propuestas(Id) <-
++!evaluar_propuestas(Id, X, Y) <-
     // Recopilar todas las creencias propose(Id, D) en una lista
     .findall(prop(D, Agente), propose(Id, D)[source(Agente)], Lista);
-    !seleccionar_ganador(Id, Lista).
+    !seleccionar_ganador(Id, Lista, X, Y).  
 
-+!seleccionar_ganador(Id, []) <- .print("Nadie ha participado en la comunicación ", Id).
++!seleccionar_ganador(Id, [], _, _) <- .print("Nadie ha participado en la comunicación ", Id).
 
-+!seleccionar_ganador(Id, Lista) <-
++!seleccionar_ganador(Id, Lista, X, Y) <-
     // Ordenar de menor a mayor distancia (min selecciona la primera tupla)
     .min(Lista, prop(Distancia, Ganador));
     .print("Ganador para la evacuación ", Id, ": ", Ganador, " por ", Distancia);
     // Aceptar al ganador
-    ?zonaAevacuar(X,Y); // Volvemos a notificar la zona a evacuar
     .send(Ganador, tell, accept_proposal(Id, X,Y));
     // Rechazar al resto de propuestas
     for ( .member(prop(_, Perdedor), Lista) & Perdedor \== Ganador ) {
@@ -189,8 +199,7 @@ zonaAevacuar(5,5).
       Gravedad = math.min(10, math.max(1, math.floor((Temp + Viento - Lluvia) / 4)));
       .concat("foco_", X, "_", Y, IdFoco);
       .concat("(", X, ",", Y, ")", Ubicacion);
-      !registrar_nuevo_foco(IdFoco, "rural", Ubicacion, Gravedad);
-      !adjudicar_zona_extincion(X, Y);
+      !registrar_nuevo_foco(IdFoco, "rural", Ubicacion, Gravedad, X, Y);
       .send(Supervisor, tell, inform_brokering_ok(X, Y)).
 
 +proxy_incendio(X, Y, _, _, _)[source(Supervisor)]
