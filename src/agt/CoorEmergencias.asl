@@ -131,17 +131,12 @@
 +!finalizar
     <- .print("[Moise - finalizar] Cierre de adjudicación de extinción completado.").
 
-+!adjudicar_evacuacion 
-    <- .print("[Moise - adjudicar_evacuacion] En espera de coordinar evacuación.").
-+!finalizar_evacuacion 
-    <- .print("[Moise - finalizar_evacuacion] Confirmado fin de peligro y cierre de evacuación.").
-
 
 // --- Misión Comunicación para la evacuación ---
 //NOTA PARA RICARDO: esta creencia debes gestionarla tú con la información que tengas. La zona
 // a evacuar es una casilla (formato X e Y) en la que hay un incendio que se desea evacuar.
-// Al final, esta creencia debe ser algo automático. Por ahora lo simulo en el jcm.
-//zonaAevacuar(5,5).
+// Al final, esta creencia debe ser algo almacenado en otro momento, no creado a mano.
+zonaAevacuar(5,5).
 
 +!adjudicar_evacuacion <- 
     ?zonaAevacuar(X,Y); //Consultamos la creencia que marca la zona a evacuar
