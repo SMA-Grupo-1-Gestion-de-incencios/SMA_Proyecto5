@@ -57,13 +57,14 @@ bajada(5).
 
 
 +!enlazar_artefactos_extincion : true <-
-    lookupArtifact("valorMaterial", IdValor);
-    lookupArtifact("mapa", IdMapa);
-    linkArtifacts(IdValor, "mapa", IdMapa);
+    ?joined(w, WspId);
+    ?focused(_, valorMaterial, IdValor);
+    ?focused(_, mapa, IdMapa);
+    linkArtifacts(IdValor, "mapa", IdMapa)[wsp_id(WspId)];
 
-    lookupArtifact("recursoExtincion", IdRecurso);
-    lookupArtifact("focos", IdFocos);
-    linkArtifacts(IdRecurso, "focos", IdFocos).
+    ?focused(_, recursoExtincion, IdRecurso);
+    ?focused(_, focos, IdFocos);
+    linkArtifacts(IdRecurso, "focos", IdFocos)[wsp_id(WspId)].
 
 
 +!bajar : subasta_activa & coste(P)
@@ -101,6 +102,8 @@ bajada(5).
 +!subastar : true <-
     .print("[Moise - subastar] Subastador operativo y gestionando rondas de extinción.").
 
++!asignar : true <-
+    .print("[Moise - asignar] Asignación del recurso de extinción gestionada mediante subasta.").
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }

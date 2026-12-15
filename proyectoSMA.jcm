@@ -51,6 +51,7 @@ mas proyectoSMA {
   }
   agent extincionA: subastador.asl {
     focus: map::w.mapa
+    focus: w.focos
     focus: w.valorMaterial
     focus: w.recursoExtincion
   }
