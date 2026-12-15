@@ -10,6 +10,7 @@ Este rol es el encargado de extinguir incendios, su trabajo se ve así:
 
 */
 
+
 /* Initial beliefs and rules */
 adjudicado(false). //representa si se le ha asignado una casilla o no
 artefacto(false).
@@ -107,7 +108,7 @@ subasta(false).
 
     -+artefacto(false);
 
-    .send(CoorEmergencia, tell, extinguido).
+    .send(CoorEmergencias, tell, extinguido).
 
 
 { include("$jacamo/templates/common-cartago.asl") }
