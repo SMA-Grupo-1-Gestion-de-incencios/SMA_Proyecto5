@@ -57,15 +57,13 @@ bajada(5).
 
 
 +!enlazar_artefactos_extincion : true <-
-    ?joined(w, WspId);
     ?focused(_, valorMaterial, IdValor);
     ?focused(_, mapa, IdMapa);
-    linkArtifacts(IdValor, "mapa", IdMapa)[wsp_id(WspId)];
+    linkArtifacts(IdValor, "mapa", IdMapa);
 
     ?focused(_, recursoExtincion, IdRecurso);
     ?focused(_, focos, IdFocos);
-    linkArtifacts(IdRecurso, "focos", IdFocos)[wsp_id(WspId)].
-
+    linkArtifacts(IdRecurso, "focos", IdFocos).
 
 +!bajar : subasta_activa & coste(P)
           & bajada(S) & min_coste(M) <-
@@ -104,6 +102,9 @@ bajada(5).
 
 +!asignar : true <-
     .print("[Moise - asignar] Asignación del recurso de extinción gestionada mediante subasta.").
+    
++!extinguir : true <-
+    .print("[Moise - extinguir] Operativo para la extinción de incendios.").
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }
