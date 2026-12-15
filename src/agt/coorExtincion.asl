@@ -27,7 +27,7 @@ subasta(false).
 <-
     -+adjudicado(true);
     lookupArtifact("ValorMaterial", Id);
-    calcularValor(X,Y, Valor)[artifact_id(Id)];
+    get_valor(X,Y, Valor)[artifact_id(Id)];
     +miValor(Valor).
 
 
