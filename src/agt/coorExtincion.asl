@@ -26,7 +26,7 @@ subasta(false).
 // Se me ha adjudicado la casilla (x,y) porque tiene un incendio
 <-
     -+adjudicado(true);
-    lookupArtifact("valorMaterial", Id);
+    lookupArtifact("ValorMaterial", Id);
     calcularValor(X,Y, Valor)[artifact_id(Id)];
     +miValor(Valor).
 
