@@ -1,6 +1,6 @@
 // CArtAgO artifact code for project proyectoSMA
 
-package common;
+package extinguir;
 
 import cartago.*;
 
