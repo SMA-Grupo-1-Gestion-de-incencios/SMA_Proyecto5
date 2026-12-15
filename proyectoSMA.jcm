@@ -30,13 +30,13 @@ mas proyectoSMA {
   }
   
   agent evacuadorA: coorEvacuacion.asl {
-    focus: map::w.mapa, pc::civiles
+    focus: map::w.mapa, pc::civiles, fi::focos
   }
   agent evacuadorB: coorEvacuacion.asl {
-    focus: map::w.mapa, pc::civiles
+    focus: map::w.mapa, pc::civiles, fi::focos
   }
   agent evacuadorC: coorEvacuacion.asl {
-    focus: map::w.mapa, pc::civiles
+    focus: map::w.mapa, pc::civiles, fi::focos
   }
 
   agent david: coorExtincion.asl {
@@ -84,7 +84,7 @@ mas proyectoSMA {
       }
       // Grupo de evacuación
       group g3 : evacuar {
-        players: emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias, carol coorEvacuacion
+        players: emergenciaA coorEmergencias, emergenciaB coorEmergencias, emergenciaC coorEmergencias, evacuadorA coorEvacuacion, evacuadorB coorEvacuacion, evacuadorC coorEvacuacion
         responsible-for: esquema_g3
       }
       // Grupo de extinción
