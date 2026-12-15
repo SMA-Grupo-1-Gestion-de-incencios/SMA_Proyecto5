@@ -181,7 +181,15 @@ public class Incendios extends Artifact {
 
 	// Conociendo las posiciones de un incendio, devuelve las posiciones del perímetro asociado
 	@OPERATION
-	void get_perimetro(List<int[]> incendio, OpFeedbackParam<Term> newValueArg) {
+	void get_perimetro(Object[] incendioArray, OpFeedbackParam<Term> newValueArg) {
+		List<int[]> incendio = new ArrayList<>();
+		for (Object elemento : incendioArray) {
+			Object[] posicion = (Object[]) elemento;
+			int x = ((Number) posicion[0]).intValue();
+			int y = ((Number) posicion[1]).intValue();
+			incendio.add(new int[]{x, y});
+		}
+		
 		ObsProperty prop = getObsProperty("focos");
 		boolean[][] matriz = (boolean[][]) prop.getValue();
 		int tam = matriz.length;
