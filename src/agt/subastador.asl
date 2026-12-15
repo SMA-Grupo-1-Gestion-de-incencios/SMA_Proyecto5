@@ -55,9 +55,8 @@ bajada(5).
 
 +!subasta : not subasta_activa.
 
-
 +!enlazar_artefactos_extincion : true <-
-    joinWorkspace(w, _);
+    joinWorkspace("/main/w", _);
 
     ?focused(_, valorMaterial, IdValor);
     ?focused(_, mapa, IdMapa);
@@ -87,6 +86,9 @@ bajada(5).
     -pujar[source(Agente)];
 
     +ganador(Agente);
+
+    ?focused(_, recursoExtincion, IdRecurso);
+    asignar(Agente)[artifact_id(IdRecurso)];
 
     .send(Agente, tell, asignar);
     .broadcast(tell, termina);

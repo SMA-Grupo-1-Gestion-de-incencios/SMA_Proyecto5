@@ -32,12 +32,15 @@ subasta(false).
 
 +subastar[source(Subastador)] 
     : adjudicado(true)
-//Empieza una subasta
 <-
     -+subasta(true);
     +subastador(Subastador);
     -subastar[source(Subastador)].
 
++subastar[source(Subastador)]
+    : adjudicado(false)
+<-
+    -subastar[source(Subastador)].
 
 +valorSubasta(V)[source(Subastador)]
 // Actualmente, el valor de la subasta es v
@@ -64,16 +67,16 @@ subasta(false).
     -asignar[source(Subastador)];
     !extinguirIncendio.
 
-
 +termina[source(Subastador)]
     : subastador(Subastador)
-// Se termina la subasta porque alguien ha recibido el artefacto
 <-
     -+subasta(false);
     -subastador(Subastador);
     -termina[source(Subastador)].
 
-
++termina[source(Subastador)]
+<-
+    -termina[source(Subastador)].
 
 
 
