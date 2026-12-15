@@ -24,13 +24,11 @@ subasta(false).
 
 /* Protocolos */
 +adjudicacion(X,Y)[source(CoorEmergencias)] : adjudicado(false)
-// Se me ha adjudicado la casilla (x,y) porque tiene un incendio
 <-
     -+adjudicado(true);
-    lookupArtifact("ValorMaterial", Id);
+    ?focused(_, valorMaterial, Id);
     get_valor(X,Y, Valor)[artifact_id(Id)];
     +miValor(Valor).
-
 
 +subastar[source(Subastador)] 
     : adjudicado(true)
@@ -100,14 +98,10 @@ subasta(false).
 +!extinguirIncendio 
     : adjudicado(true) & adjudicacion(X,Y)[source(CoorEmergencias)] & artefacto(true)
 <- 
-   .print("Como gané la subasta, puedo usar el artefacto de extincion");
-   
-    lookupArtifact("recursoExtincion", Id);
-
+    .print("Como gané la subasta, puedo usar el artefacto de extincion");
+    ?focused(_, recursoExtincion, Id);
     extinguir(X, Y)[artifact_id(Id)];
-
     -+artefacto(false);
-
     .send(CoorEmergencias, tell, extinguido).
 
 +!extinguir : true <-

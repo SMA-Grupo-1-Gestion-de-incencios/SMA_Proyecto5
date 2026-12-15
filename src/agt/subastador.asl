@@ -57,6 +57,9 @@ bajada(5).
 
 
 +!enlazar_artefactos_extincion : true <-
+    ?joined(w, WspId);
+    cartago.set_current_wsp(WspId);
+
     ?focused(_, valorMaterial, IdValor);
     ?focused(_, mapa, IdMapa);
     linkArtifacts(IdValor, "mapa", IdMapa);
